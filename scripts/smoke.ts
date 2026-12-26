@@ -1,9 +1,18 @@
 import { launch } from "./browser";
+import { checkLinks, probeLinks } from "./links";
 import { execFileSync } from "node:child_process";
 import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import axe from "axe-core";
 import data from "../public/resume.json";
+for (const file of ["index.html", "resume.pdf", "resume.json", "sitemap-index.xml"])
+	assert(readFileSync(`dist/${file}`).length, file);
+const headers = readFileSync("dist/_headers", "utf8");
+assert.match(headers, /^\/\*\s*$/m);
+assert.match(headers, /Content-Security-Policy: .*frame-ancestors 'none'/i);
+assert.match(headers, /^\s*X-Content-Type-Options: nosniff\s*$/im);
+const cors = headers.match(/^\s*Access-Control-Allow-Origin: (.+)$/im);
+assert.equal(cors?.[1].trim(), new URL(data.basics.url).origin);
 assert.deepEqual(JSON.parse(readFileSync('dist/resume.json', 'utf8')), data);
 assert.equal(data.meta.canonical, new URL('/resume.json', data.basics.url).href);
 const browser = await launch();
@@ -49,12 +58,13 @@ try {
 				() => document.documentElement.scrollWidth <= innerWidth,
 			),
 		);
-		const broken = await page.$$eval('a[href^="#"]', (links) =>
-			links
-				.filter((a) => !document.getElementById(a.hash.slice(1)))
-				.map((a) => a.hash),
-		);
-		assert.deepEqual(broken, []);
+		const { hrefs, ids } = await page.evaluate(() => ({
+			hrefs: Array.from(document.links, a => a.getAttribute("href") ?? ""),
+			ids: Array.from(document.querySelectorAll("[id]"), e => e.id),
+		}));
+		const external = checkLinks(hrefs, ids, data.basics.url);
+		if (width === 1440 && process.env.CHECK_EXTERNAL_LINKS === "1")
+			await probeLinks(external);
 		assert(
 			await page.evaluate(
 				() =>
