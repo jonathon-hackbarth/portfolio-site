@@ -11,3 +11,5 @@ See [project state](PLAN.md), [automation](docs/automation.md) and [deployment](
 ISC
 
 Edit `content/career.json` only. See [public schema and generation](docs/data-contract.md).
+
+The build produces /resume.pdf, /resume.docx, /resume.md and /resume.json. Verification requires unzip for Word content and link checks. Word pagination depends on viewer and available fonts.

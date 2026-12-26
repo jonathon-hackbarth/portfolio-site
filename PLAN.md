@@ -12,3 +12,7 @@
 - [ ] #9 Audit dependencies and add external link, release and rollback checks.
 
 Private ingestion, approval, tailoring and career intelligence belong in a separate system. Keep public builds independent.
+
+## Export progress (#6)
+
+All four formats now build together. Word and Markdown checks cover job titles, bullets and links. Verify certificate presentation and PDF annotations in follow-up work.

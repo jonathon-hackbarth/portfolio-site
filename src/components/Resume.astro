@@ -22,6 +22,11 @@ import { work } from '../../content/career.json';
       </a>
     </div>
 
+    <nav aria-label="Other resume formats" class="flex flex-wrap gap-5 mb-6 text-[var(--accent)] underline">
+      <a download href="/resume.docx">Word</a>
+      <a download href="/resume.md">Markdown</a>
+      <a download href="/resume.json">JSON Resume</a>
+    </nav>
     <div class="card">
       {basics && (
         <div class="pb-8 border-b border-[var(--border-card)] flex flex-col gap-4">
