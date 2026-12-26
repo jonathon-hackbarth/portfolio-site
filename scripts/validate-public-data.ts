@@ -1,8 +1,8 @@
 import { schema } from "./schema";
-import data from "../public/resume.json";
-const result = schema.safeParse(data);
-if (!result.success)
-	throw Error(
-		result.error.issues.map((i) => i.path.join(".") + " " + i.code).join("\n"),
-	);
-console.log("Validated public resume v1");
+import { exportResume } from "./career";
+import data from "../content/career.json";
+import { writeFileSync } from "node:fs";
+const date = process.env.RESUME_AS_OF ?? new Date().toISOString().slice(0, 7);
+if (!/^\d{4}-(0[1-9]|1[012])$/.test(date)) throw Error("Invalid RESUME_AS_OF");
+const resume = exportResume(schema.parse(data), date);
+writeFileSync("public/resume.json", JSON.stringify(resume, null, 2) + "\n");

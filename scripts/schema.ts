@@ -49,7 +49,20 @@ export const schema = z
 						startDate: month,
 						endDate: month.optional(),
 						summary: t,
-						highlights: list,
+						highlights: z
+							.array(
+								z
+									.object({
+										id: z.string().regex(/^[a-z][a-z0-9-]+$/),
+										legacy: z
+											.string()
+											.regex(/^job-\d+-highlight-\d+$/)
+											.optional(),
+										text: t,
+									})
+									.strict(),
+							)
+							.min(1),
 					})
 					.strict()
 					.refine((j) => !j.endDate || j.endDate >= j.startDate),
@@ -93,4 +106,20 @@ export const schema = z
 			})
 			.strict(),
 	})
-	.strict();
+	.strict()
+	.superRefine((data, ctx) => {
+		const ids = new Set<string>();
+		for (const h of data.work.flatMap((job) => job.highlights)) {
+			for (const key of [h.id, h.legacy]) {
+				if (!key) continue;
+				if (ids.has(key))
+					ctx.addIssue({ code: "custom", message: "Duplicate anchor" });
+				ids.add(key);
+			}
+		}
+		if (data.basics.summary.split("{years}").length !== 2)
+			ctx.addIssue({
+				code: "custom",
+				message: "Expected one tenure placeholder",
+			});
+	});

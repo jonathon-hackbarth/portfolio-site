@@ -2,20 +2,19 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "predev": "npm run validate:data",
+    "prestart": "npm run validate:data",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "tsx scripts/generate-resume-pdf.ts && astro build",
     "preview": "wrangler pages dev ./dist",
     "astro": "astro",
-    "update-registry": "tsx scripts/update-gist.ts",
     "validate:data": "tsx scripts/validate-public-data.ts",
     "check": "npm run validate:data && astro check",
     "test": "tsx --test scripts/*.test.ts",
     "prebuild": "npm run validate:data",
     "lint": "biome lint scripts src/utils",
-    "verify": "npm run check && npm run lint && npm test && npm run build && tsx scripts/smoke.ts",
-    "check:gist": "tsx scripts/check-gist.ts",
-    "preupdate-registry": "npm run validate:data"
+    "verify": "npm run check && npm run lint && npm test && npm run build && tsx scripts/smoke.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^12.6.10",
@@ -31,7 +30,6 @@
     "@biomejs/biome": "^2.6.12",
     "@types/node": "^25.0.1",
     "axe-core": "^4.14.1",
-    "dotenv": "^16.4.7",
     "puppeteer": "^24.29.1",
     "tsx": "^4.20.6",
     "typescript": "^5.5.4",

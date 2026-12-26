@@ -11,19 +11,16 @@ const {
   description = resumeData.basics.summary,
 } = Astro.props;
 
-const siteUrl = "https://jonathonhackbarth.com";
+const siteUrl = resumeData.basics.url;
 const canonical = siteUrl + (Astro.url?.pathname || "/");
-const ogImage = `${siteUrl}/me-image.webp`;
+const ogImage = resumeData.basics.image;
 const imageAlt = `Preview image for ${title}`;
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Jonathon Hackbarth",
+  name: resumeData.basics.name,
   url: siteUrl,
-  sameAs: [
-    "https://github.com/jonathon-hackbarth",
-    "https://www.linkedin.com/in/jonathon-w-hackbarth",
-  ],
+  sameAs: resumeData.basics.profiles.map(p=>p.url),
   jobTitle: resumeData.basics.label,
   description,
 };

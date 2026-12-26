@@ -10,7 +10,7 @@ import CodeSamples from "../components/CodeSamples.astro";
 ---
 
 <Layout
-  title={`${resumeData.basics.name} - Solutions Architect & Technical Lead`}
+  title={`${resumeData.basics.name} - ${resumeData.basics.label}`}
   description={resumeData.basics.summary}
 >
   <div class="min-h-screen flex flex-col">
@@ -27,7 +27,7 @@ import CodeSamples from "../components/CodeSamples.astro";
       class="py-12 text-center text-sm text-[var(--text-secondary)] bg-[var(--bg-card)] border-t border-[var(--border-card)]"
       role="contentinfo"
     >
-      <p class="font-medium">&copy; {new Date().getFullYear()} Jonathon Hackbarth. All rights reserved.</p>
+      <p class="font-medium">&copy; {new Date().getFullYear()} {resumeData.basics.name}. All rights reserved.</p>
     </footer>
   </div>
 </Layout>
