@@ -2,9 +2,10 @@
 
 ## Next handoff
 
-PRs #12–15 passed combined local verification against the merged #11 tree.
-Review separately before release. Prioritize #16 and retest the export lockfile
-from #13 against dependency changes. Use one agent per the project instructions.
+PRs #12–15 and #17 merged before #16. The security branch replaces the
+Pages worker with static output. Review the Node version and local Pages
+checks before release. Track remaining SVG tooling findings in #18.
+Hosted routing and scheduled checks still need confirmation.
 
 [Milestone 1](https://github.com/jonathon-hackbarth/portfolio-site/milestone/1) tracks ownership and review. Check PRs before starting.
 

@@ -87,7 +87,7 @@ const metrics = [
           style={`animation-delay: ${(index + 1) * 0.1}s; min-height: 200px;`}
           data-target={metric.target}
           type="button"
-          aria-label={`${metric.value} - ${metric.label}, click to view details`}
+          aria-description="View details"
         >
           <div class="flex flex-col items-center gap-4 w-full">
             <div class="metric-value">{metric.value}</div>
