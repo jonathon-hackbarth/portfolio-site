@@ -9,3 +9,5 @@ See [project state](PLAN.md), [automation](docs/automation.md) and [deployment](
 ## License
 
 ISC
+
+Edit `content/career.json` only. See [public schema and generation](docs/data-contract.md).

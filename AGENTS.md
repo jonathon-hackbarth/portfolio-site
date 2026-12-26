@@ -1,6 +1,6 @@
 # Codex project context
 
-This is Jonathon Hackbarth's public Astro portfolio. Treat `public/resume.json`
+This is Jonathon Hackbarth's public Astro portfolio. Treat `content/career.json`
 as the sole approved public professional-data source. Preserve verified facts;
 never invent accomplishments or expose private career information.
 

@@ -2,6 +2,9 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "predev": "npm run validate:data",
+    "prestart": "npm run validate:data",
+    "precheck:gist": "npm run validate:data",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "tsx scripts/generate-resume-pdf.ts && astro build",

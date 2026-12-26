@@ -53,6 +53,24 @@ try {
 				.map((a) => a.hash),
 		);
 		assert.deepEqual(broken, []);
+		assert(
+			await page.evaluate(
+				() =>
+					document.querySelector("#job-2-highlight-0")?.parentElement?.id ===
+					"achievement-labor-savings",
+			),
+		);
+		const cards = await page.$$(".metric-card");
+		assert.equal(cards.length,4);
+		for (const card of cards) {
+			await card.click();
+			await page.waitForSelector(".metric-highlight.active", { timeout: 3000 });
+			await page.evaluate(() =>
+				document
+					.querySelectorAll(".metric-highlight.active")
+					.forEach((el) => { el.classList.remove("active"); }),
+			);
+		}
 		const resume = await page.$("#resume");
 		assert(resume);
 		const box = await resume.boundingBox();
@@ -63,9 +81,9 @@ try {
 		});
 		await page.addScriptTag({ content: axe.source });
 		const failures = await page.evaluate(async () =>
-			(await (window as unknown as Window & { axe: typeof axe }).axe.run()).violations.map(
-				(v) => [v.id, v.nodes.map((n) => n.target)],
-			),
+			(
+				await (window as unknown as Window & { axe: typeof axe }).axe.run()
+			).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
 		);
 		assert.deepEqual(failures, []);
 	}
@@ -74,10 +92,15 @@ try {
 }
 const pdf = "dist/resume.pdf";
 const normalize = (s: string) => s.replace(/\s/g, "");
-const pages = execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8" }).split("\f");
+const pages = execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8" }).split(
+	"\f",
+);
 assert.match(pages[1], /^Earlier experience/i);
 for (const [index, job] of data.work.entries()) {
-	assert(normalize(pages[index < 2 ? 0 : 1]).includes(normalize(job.position)), job.position);
+	assert(
+		normalize(pages[index < 2 ? 0 : 1]).includes(normalize(job.position)),
+		job.position,
+	);
 }
 const content = normalize(pages.join(""));
 for (const job of data.work)

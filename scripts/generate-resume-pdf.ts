@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import source from "../content/career.json";
 
 import { launch } from "./browser";
 import { readFileSync } from "fs";
@@ -116,11 +117,8 @@ function formatDateRange(startDate: string, endDate?: string): string {
   return `${start} – ${end}`;
 }
 
-/**
- * Generates an index-based ID for a highlight: job-{jobIdx}-highlight-{highlightIdx}
- */
 function generateHighlightId(jobIdx: number, highlightIdx: number): string {
-  return `job-${jobIdx}-highlight-${highlightIdx}`;
+  return "achievement-" + source.work[jobIdx].highlights[highlightIdx].id;
 }
 
 async function generateResumePDF(): Promise<void> {

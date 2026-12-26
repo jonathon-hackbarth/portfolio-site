@@ -5,13 +5,13 @@ const metrics = [
   { value: "Technical Leadership", label: "Building Teams & Enabling Delivery", target: "metric-technical-lead", icon: "rocket" },
   { value: "Azure & Terraform", label: "Repeatable Delivery", target: "metric-azure-architect", icon: "lightning" },
   { value: "M365 Copilot", label: "Readiness & Governance", target: "metric-m365-copilot", icon: "sparkles" },
-  { value: "Power Platform AI", label: "$15M Savings", target: "metric-power-platform", icon: "chart" },
+  { value: "Power Platform", label: "Annual Labor Savings", target: "metric-power-platform", icon: "chart" },
 ];
 ---
 
 <section id="hero" class="hero-section">
   <div class="max-w-4xl">
-    <h1 class="hero-name">Jonathon Hackbarth</h1>
+    <h1 class="hero-name">{resumeData.basics.name}</h1>
     <p class="hero-title">{resumeData.basics.label}</p>
     <p class="hero-summary">
       {resumeData.basics.summary}
@@ -20,7 +20,7 @@ const metrics = [
     <!-- Contact Links -->
     <div class="contact-links animate-pop-in">
       <a
-        href="mailto:me@jonathonhackbarth.com"
+        href={`mailto:${resumeData.basics.email}`}
         aria-label="Send Email"
         title="Email"
         class="contact-link"
@@ -33,7 +33,7 @@ const metrics = [
       </a>
       
       <a
-        href="https://github.com/jonathon-hackbarth"
+        href={resumeData.basics.profiles.find(p=>p.network.toLowerCase()==="github")?.url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="GitHub Profile"
@@ -47,7 +47,7 @@ const metrics = [
       </a>
       
       <a
-        href="https://linkedin.com/in/jonathon-w-hackbarth"
+        href={resumeData.basics.profiles.find(p=>p.network.toLowerCase()==="linkedin")?.url}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="LinkedIn Profile"
@@ -115,10 +115,10 @@ const metrics = [
 
 <script>
   const metricIdMapping: Record<string, string> = {
-    "metric-m365-copilot": "job-0-highlight-3",
-    "metric-technical-lead": "job-0-highlight-2",
-    "metric-azure-architect": "job-0-highlight-1",
-    "metric-power-platform": "job-2-highlight-0",
+    "metric-m365-copilot": "achievement-copilot-readiness",
+    "metric-technical-lead": "achievement-mentoring",
+    "metric-azure-architect": "achievement-azure-terraform",
+    "metric-power-platform": "achievement-labor-savings",
   };
 
   document.querySelectorAll('.metric-card[data-target]').forEach(card => {
