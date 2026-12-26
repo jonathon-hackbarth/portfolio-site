@@ -13,6 +13,7 @@
 }
 
 :root {
+  color-scheme: light;
   /* Color System 2.0 - Vibrant Tech (Light Mode) */
   --bg-page: #f8f9fa;
   --bg-section-alt: #f0f2f5;
@@ -83,6 +84,7 @@
 }
 
 html.theme-dark {
+  color-scheme: dark;
   /* Color System 2.0 - Dark Mode */
   --bg-page: #0a0a0a;
   --bg-section-alt: #050505;
@@ -391,6 +393,8 @@ html.theme-dark .navbar {
 }
 
 .mobile-menu {
+  max-height: calc(100dvh - var(--nav-height));
+  overflow-y: auto;
   position: absolute;
   top: var(--nav-height);
   left: 0;

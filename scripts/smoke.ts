@@ -31,6 +31,44 @@ try {
 			});
 		});
 		await page.goto("https://portfolio.test/");
+		const canonical = new URL("/", data.basics.url).href;
+		assert.equal(await page.$eval('link[rel="canonical"]', e => e.href), canonical);
+		for (const [selector, expected] of [
+			['meta[property="og:url"]', canonical],
+			['meta[property="og:image"]', data.basics.image],
+			['meta[name="twitter:image"]', data.basics.image],
+		] as const) {
+			assert.equal(await page.$eval(selector, e => e.content), expected);
+		}
+		assert(existsSync("dist" + new URL(data.basics.image).pathname));
+		if (width === 390) {
+			const toggle = "#mobile-menu-toggle";
+			await page.focus(toggle);
+			await page.keyboard.press("Enter");
+			assert(await page.$('#mobile-menu-toggle[aria-expanded="true"]'));
+			assert(await page.$('#mobile-menu a[href="#hero"]:focus'));
+			await page.keyboard.press("Tab");
+			assert(await page.$('#mobile-menu a[href="#impact"]:focus'));
+			await page.keyboard.press("Escape");
+			assert(await page.$('#mobile-menu-toggle[aria-expanded="false"]:focus'));
+			await page.keyboard.press("Space");
+			await page.keyboard.press("Tab");
+			await page.keyboard.press("Enter");
+			assert.equal(new URL(page.url()).hash, "#impact");
+			assert.equal(await page.$("#mobile-menu.open"), null);
+			await page.goto("https://portfolio.test/");
+		}
+		for (const dark of [true, false]) {
+			await page.emulateMediaFeatures([
+				{ name: "prefers-color-scheme", value: dark ? "light" : "dark" },
+			]);
+			await page.click("#theme-toggle");
+			await page.reload();
+			assert.equal(await page.evaluate(() =>
+				document.documentElement.classList.contains("theme-dark")), dark);
+			assert.equal(await page.$eval("#theme-toggle", e =>
+				e.getAttribute("aria-pressed")), String(dark));
+		}
 		await page.evaluate(() =>
 			Promise.all(
 				document

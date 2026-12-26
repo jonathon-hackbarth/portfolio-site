@@ -12,7 +12,7 @@ const {
 } = Astro.props;
 
 const siteUrl = resumeData.basics.url;
-const canonical = siteUrl + (Astro.url?.pathname || "/");
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const ogImage = resumeData.basics.image;
 const imageAlt = `Preview image for ${title}`;
 const personJsonLd = {
@@ -20,6 +20,7 @@ const personJsonLd = {
   "@type": "Person",
   name: resumeData.basics.name,
   url: siteUrl,
+  image: ogImage,
   sameAs: resumeData.basics.profiles.map(p=>p.url),
   jobTitle: resumeData.basics.label,
   description,
@@ -41,11 +42,18 @@ const personJsonLd = {
     <meta name="theme-color" content="#0a0a0a" />
     <meta name="color-scheme" content="light dark" />
     <meta name="view-transition" content="same-origin" />
-    <link
-      rel="preconnect"
-      href="https://avatars.githubusercontent.com"
-      crossorigin
-    />
+    <script is:inline>
+      (() => {
+        let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+        try {
+          const saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') dark = saved === 'dark';
+        } catch {
+          // Keep the system preference.
+        }
+        document.documentElement.classList.toggle('theme-dark', dark);
+      })();
+    </script>
 
     <!-- Page Title -->
     <title>{title}</title>
@@ -55,6 +63,7 @@ const personJsonLd = {
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={resumeData.basics.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -62,30 +71,18 @@ const personJsonLd = {
     <meta property="og:image:alt" content={imageAlt} />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImage} />
-    <meta property="twitter:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <script
       type="application/ld+json"
-      set:html={JSON.stringify(personJsonLd)}
+      set:html={JSON.stringify(personJsonLd).replace(/</g, "\\u003c")}
     />
   </head>
   <body>
-    <script is:inline>
-      {
-        `(() => {
-          try {
-            const t = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const isDark = t === 'dark' || (t !== 'light' && prefersDark);
-            document.documentElement.classList.toggle('theme-dark', isDark);
-          } catch {}
-        })();`;
-      }
-    </script>
     <div class="navbar-spacer"></div>
     <slot />
   </body>

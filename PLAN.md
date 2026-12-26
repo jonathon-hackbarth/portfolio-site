@@ -7,7 +7,7 @@
 - [x] #5 Stable links, tenure, generated JSON, shared impact text and metadata.
 - [x] #5 Retire Gist sync and verify the self-hosted JSON export.
 - [ ] #6 After #5, share one document model across DOCX, Markdown, JSON and PDF. Test links, page boundaries, credentials and reading order.
-- [ ] #7 Project selection now uses JSON. Finish mobile navigation, dark theme, social metadata and performance checks.
+- [ ] #7 Curated projects use JSON. Browser smoke tests cover mobile keyboard navigation, saved light and dark themes, canonical URLs and social images. Check real-world loading performance after release.
 - [ ] #8 Build diagram and case study rendering with negative tests for incomplete submissions. Draft privately.
 - [ ] #9 Audit dependencies and add external link, release and rollback checks.
 

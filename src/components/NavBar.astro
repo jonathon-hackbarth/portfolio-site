@@ -62,7 +62,8 @@ const navItems = [
         id="theme-toggle"
         class="theme-toggle"
         type="button"
-        aria-label="Toggle theme"
+        aria-label="Dark mode"
+        aria-pressed="false"
         title="Toggle theme"
       >
         <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -84,11 +85,11 @@ const navItems = [
   </div>
 
   <!-- Mobile Menu Dropdown -->
-  <div class="mobile-menu" id="mobile-menu" role="menu">
+  <div class="mobile-menu" id="mobile-menu">
     <ul role="list">
       {navItems.map((item) => (
         <li>
-          <a href={item.href} class="nav-link" role="menuitem">
+          <a href={item.href} class="nav-link">
             {item.label}
           </a>
         </li>
@@ -103,30 +104,31 @@ const navItems = [
   const menuIcon = mobileMenuToggle?.querySelector('.menu-icon');
   const closeIcon = mobileMenuToggle?.querySelector('.close-icon');
 
+  function setMenu(open: boolean) {
+    mobileMenu?.classList.toggle('open', open);
+    mobileMenuToggle?.setAttribute('aria-expanded', String(open));
+    menuIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+    if (open) mobileMenu?.querySelector('a')?.focus();
+  }
+
   mobileMenuToggle?.addEventListener('click', () => {
-    const isOpen = mobileMenu?.classList.contains('open');
-    
-    if (isOpen) {
-      mobileMenu?.classList.remove('open');
-      mobileMenuToggle.setAttribute('aria-expanded', 'false');
-      menuIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
-    } else {
-      mobileMenu?.classList.add('open');
-      mobileMenuToggle.setAttribute('aria-expanded', 'true');
-      menuIcon?.classList.add('hidden');
-      closeIcon?.classList.remove('hidden');
+    setMenu(!mobileMenu?.classList.contains('open'));
+  });
+  mobileMenu?.addEventListener('click', () => setMenu(false));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileMenu?.classList.contains('open')) {
+      setMenu(false);
+      mobileMenuToggle?.focus();
     }
   });
-
-  mobileMenu?.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      mobileMenuToggle?.setAttribute('aria-expanded', 'false');
-      menuIcon?.classList.remove('hidden');
-      closeIcon?.classList.add('hidden');
-    });
-  });
+  function dismissOutside(event: Event) {
+    if (event.target instanceof Node && !mobileMenu?.contains(event.target)
+        && !mobileMenuToggle?.contains(event.target)) setMenu(false);
+  }
+  document.addEventListener('focusin', dismissOutside);
+  document.addEventListener('click', dismissOutside);
+  matchMedia('(min-width: 640px)').addEventListener('change', () => setMenu(false));
 
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -176,39 +178,21 @@ const navItems = [
   const sunIcon = themeToggle?.querySelector('.sun-icon');
   const moonIcon = themeToggle?.querySelector('.moon-icon');
 
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-
-  if (isDark) {
-    html.classList.add('theme-dark');
-    sunIcon?.classList.add('hidden');
-    moonIcon?.classList.remove('hidden');
+  function syncThemeButton() {
+    const dark = html.classList.contains('theme-dark');
+    themeToggle?.setAttribute('aria-pressed', String(dark));
+    sunIcon?.classList.toggle('hidden', dark);
+    moonIcon?.classList.toggle('hidden', !dark);
   }
 
+  syncThemeButton();
   themeToggle?.addEventListener('click', () => {
-    const isDarkNow = html.classList.contains('theme-dark');
-    
-    if ('startViewTransition' in document) {
-      (document as any).startViewTransition(() => {
-        toggleTheme(isDarkNow);
-      });
-    } else {
-      toggleTheme(isDarkNow);
+    const dark = html.classList.toggle('theme-dark');
+    syncThemeButton();
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light');
+    } catch {
+      // The current page still works when storage is blocked.
     }
   });
-
-  function toggleTheme(isDark: boolean) {
-    if (isDark) {
-      html.classList.remove('theme-dark');
-      localStorage.setItem('theme', 'light');
-      sunIcon?.classList.remove('hidden');
-      moonIcon?.classList.add('hidden');
-    } else {
-      html.classList.add('theme-dark');
-      localStorage.setItem('theme', 'dark');
-      sunIcon?.classList.add('hidden');
-      moonIcon?.classList.remove('hidden');
-    }
-  }
 </script>
