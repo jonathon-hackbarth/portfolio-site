@@ -1,34 +1,10 @@
-# Portfolio Site
+# Portfolio site
 
-Personal portfolio built with Astro and Tailwind CSS. Pulls live GitHub project data, supports light/dark theming, and deploys to Cloudflare Pages.
+Astro, Tailwind 4 and Cloudflare Pages. Use Node 22, npm, Chromium (installed by Puppeteer) and Poppler utilities for PDF checks. No API credentials required.
 
-## Stack
+Run `npm ci`, then `npm run verify`. For a system browser set PUPPETEER_SKIP_DOWNLOAD=true during installation and PUPPETEER_EXECUTABLE_PATH to its executable for verification. Use `npm run dev` for local development. Build with `npm run build` into dist.
 
-Astro, TypeScript, Tailwind CSS 4, Cloudflare Pages
-
-## Setup
-
-```bash
-npm install
-npm run dev        # localhost:4321
-npm run build
-```
-
-Create `.env`:
-```
-GH_GIST_TOKEN=your_github_token     # for syncing resume to gist
-GH_DEV_TOKEN=your_github_token      # for fetching projects
-```
-
-## Deploy
-
-Connected to Cloudflare Pages. Pushes to `main` trigger automatic builds.
-
-**Initial setup:**
-1. Connect repo in Cloudflare Pages
-2. Build command: `npm run build`
-3. Output: `dist/`
-4. Add environment variables in Cloudflare dashboard
+See [project state](PLAN.md), [automation](docs/automation.md) and [deployment](docs/deployment.md). Treat merging main as a production release.
 
 ## License
 

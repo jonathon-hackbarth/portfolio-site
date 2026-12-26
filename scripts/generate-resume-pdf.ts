@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import puppeteer from "puppeteer";
+import { launch } from "./browser";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
@@ -50,6 +50,7 @@ interface Skill {
 }
 
 interface Project {
+  url: string;
   name: string;
   description?: string;
   highlights?: string[];
@@ -126,9 +127,7 @@ async function generateResumePDF(): Promise<void> {
     const html = generateResumeHTML(basics, work, education, skills, projects);
 
     // Launch browser and generate PDF
-    const browser = await puppeteer.launch({
-      headless: true,
-    } as Parameters<typeof puppeteer.launch>[0]);
+    const browser = await launch();
 
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "networkidle0" });
@@ -165,9 +164,9 @@ function generateResumeHTML(
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${basics.name} - Resume</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -326,7 +325,12 @@ function generateResumeHTML(
         padding: 0;
       }
     }
-  </style>
+  .skills-grid { display:block }
+.skill-category { padding:0; margin:2px 0 }
+.skill-category-title,.skill-keywords { display:inline; line-height:1.25 }
+.skill-category-title::after {content:": "}
+li,.job-summary {line-height:1.3}
+</style>
 </head>
 <body>
   <div class="container">
@@ -403,7 +407,7 @@ function generateResumeHTML(
     ${
       skills && skills.length > 0
         ? `
-    <section style="break-before: page; page-break-before: always; break-inside: avoid; page-break-inside: avoid;">
+    <section>
       <h2>Skills</h2>
       <div class="skills-grid">
         ${skills
@@ -428,25 +432,7 @@ function generateResumeHTML(
         ? `
     <section>
       <h2>Projects</h2>
-      ${projects
-        .map(
-          (proj, projIdx) => `
-        <div class="job">
-          <div class="job-title">${proj.name}</div>
-          ${proj.description ? `<div class="job-summary">${proj.description}</div>` : ""}
-          ${
-            proj.highlights && proj.highlights.length > 0
-              ? `
-            <ul class="highlights">
-              ${proj.highlights.map((h, highlightIdx) => `<li id="${generateHighlightId(projIdx + (work?.length || 0), highlightIdx)}" class="metric-highlight">${h}</li>`).join("")}
-            </ul>
-          `
-              : ""
-          }
-        </div>
-      `,
-        )
-        .join("")}
+      ${projects.map(p => `<a href="${p.url}">${p.name}</a>`).join(" · ")}
     </section>
     `
         : ""

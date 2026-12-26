@@ -21,15 +21,15 @@
   --bg-subtle: #e5e5e5;
   --text-primary: #0a0a0a;
   --text-secondary: #525252;
-  --accent: #0070f3; /* Vercel Blue - vibrant */
+  --accent: #085bbe; /* Vercel Blue - vibrant */
   --accent-hover: #0761d1;
   --accent-light: #3291ff;
   --accent-glow: rgba(0, 112, 243, 0.25);
   
   /* Section-Specific Accent Colors */
-  --accent-hero: #0891b2; /* Teal - Fresh, modern tech (darker for contrast) */
+  --accent-hero: #08758c; /* Teal - Fresh, modern tech (darker for contrast) */
   --accent-hero-hover: #0e7490;
-  --accent-impact: #ff6b35; /* Orange - Energetic, achievement-focused */
+  --accent-impact: #a33509; /* Orange - Energetic, achievement-focused */
   --accent-impact-hover: #ff5722;
   --accent-resume: #0070f3; /* Blue - Professional, primary */
   --accent-resume-hover: #0761d1;
@@ -614,7 +614,7 @@ html.theme-dark .navbar {
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
-  opacity: 0.4;
+  opacity: 1;
   transition: opacity var(--transition-fast);
   text-align: center;
 }

@@ -9,6 +9,6 @@
     "skipLibCheck": true,
     "types": ["node"]
   },
-  "include": ["src", "astro.config.ts"],
+  "include": ["src", "scripts", "astro.config.ts"],
   "exclude": ["dist", "node_modules"]
 }
