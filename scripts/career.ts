@@ -20,8 +20,9 @@ export function experience(
 	return Math.floor(covered / 12);
 }
 export function exportResume(data: Career, asOf: string) {
+	const { caseStudies: _studies, ...resume } = data;
 	return {
-		...data,
+		...resume,
 		basics: {
 			...data.basics,
 			summary: data.basics.summary.replace(

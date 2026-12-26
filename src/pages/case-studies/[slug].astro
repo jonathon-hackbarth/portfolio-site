@@ -1,0 +1,33 @@
+---
+import "../../styles/global.css";
+import Layout from "../../layouts/Layout.astro";
+import data from "../../../content/career.json";
+import { caseStudyPaths } from "../../../scripts/case-studies";
+
+export function getStaticPaths() {
+  return caseStudyPaths(data);
+}
+
+type Props = ReturnType<typeof caseStudyPaths>[number]["props"];
+const { title, steps } = Astro.props;
+---
+<Layout title={title} description={steps[0].text}>
+  <main class="mx-auto max-w-3xl px-6 py-12">
+    <a class="underline" href="/">Back to portfolio</a>
+    <h1 class="my-8 text-3xl font-bold">{title}</h1>
+    <figure>
+      <figcaption class="mb-4 font-semibold">Architecture flow</figcaption>
+      <ol>
+        {steps.map(({ id, text }, index) => (
+          <li>
+            {index > 0 && <span aria-hidden="true" class="block text-center text-2xl">↓</span>}
+            <div class="rounded-lg border p-5">
+              <p>{text}</p>
+              <a class="underline" href={`/#achievement-${id}`}>Résumé evidence for step {index + 1}</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </figure>
+  </main>
+</Layout>

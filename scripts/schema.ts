@@ -14,6 +14,18 @@ const empty = z.array(z.never());
 export const schema = z
 	.object({
 		$schema: url,
+		caseStudies: z
+			.array(
+				z
+					.object({
+						status: z.literal("approved"),
+						slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+						title: t,
+						steps: z.array(t).min(2),
+					})
+					.strict(),
+			)
+			.optional(),
 		basics: z
 			.object({
 				name: t,
@@ -116,6 +128,28 @@ export const schema = z
 					ctx.addIssue({ code: "custom", message: "Duplicate anchor" });
 				ids.add(key);
 			}
+		}
+		const evidence = new Set(
+			data.work.flatMap((job) => job.highlights.map((h) => h.id)),
+		);
+		const slugs = new Set<string>();
+		for (const [index, study] of (data.caseStudies ?? []).entries()) {
+			if (slugs.has(study.slug))
+				ctx.addIssue({
+					code: "custom",
+					path: ["caseStudies", index, "slug"],
+					message: "Duplicate case study slug",
+				});
+			slugs.add(study.slug);
+			if (
+				new Set(study.steps).size !== study.steps.length ||
+				study.steps.some((id) => !evidence.has(id))
+			)
+				ctx.addIssue({
+					code: "custom",
+					path: ["caseStudies", index, "steps"],
+					message: "Use distinct canonical highlight IDs",
+				});
 		}
 		if (data.basics.summary.split("{years}").length !== 2)
 			ctx.addIssue({

@@ -24,3 +24,20 @@ UTC month. Set RESUME_AS_OF=YYYY-MM for a reproducible snapshot.
 npm run validate:data validates and generates ignored public/resume.json with
 plain string highlights. Run again after editing while the dev server runs.
 Never edit the generated file. Use /resume.json on the portfolio domain for integrations.
+
+## Architecture case studies
+
+Keep drafts outside this repository. After public review, an optional
+`caseStudies` array in the canonical document drives homepage links and static
+`/case-studies/{slug}/` pages. Each entry requires `status` equal to `approved`,
+a unique lowercase hyphenated slug, a plain-text title and `steps` containing
+at least two distinct canonical work highlight IDs. The ordered flow diagram
+uses the original highlight text and links back to each résumé anchor.
+Review the title and the relationship implied by every arrow independently.
+Validation checks references but cannot establish causality or consent.
+
+Invalid entries fail the whole build. An absent or empty array creates no
+links or pages. The résumé export omits the collection. Run
+`node_modules/.bin/tsx --test scripts/case-studies.test.ts` for route and
+exclusion checks, then `npm run verify`. Review rendered diagrams when the
+first approved submission arrives.
