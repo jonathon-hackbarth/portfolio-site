@@ -53,6 +53,14 @@ try {
 				.map((a) => a.hash),
 		);
 		assert.deepEqual(broken, []);
+		const resume = await page.$("#resume");
+		assert(resume);
+		const box = await resume.boundingBox();
+		assert(box);
+		await page.screenshot({
+			path: `.cache/resume-${width}.png`,
+			clip: { x: 0, y: box.y, width, height: 900 },
+		});
 		await page.addScriptTag({ content: axe.source });
 		const failures = await page.evaluate(async () =>
 			(await (window as unknown as Window & { axe: typeof axe }).axe.run()).violations.map(
@@ -66,9 +74,12 @@ try {
 }
 const pdf = "dist/resume.pdf";
 const normalize = (s: string) => s.replace(/\s/g, "");
-const content = normalize(
-	execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8" }),
-);
+const pages = execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8" }).split("\f");
+assert.match(pages[1], /^Earlier experience/i);
+for (const [index, job] of data.work.entries()) {
+	assert(normalize(pages[index < 2 ? 0 : 1]).includes(normalize(job.position)), job.position);
+}
+const content = normalize(pages.join(""));
 for (const job of data.work)
 	for (const bullet of job.highlights)
 		assert(content.includes(normalize(bullet)), bullet);

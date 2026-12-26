@@ -44,6 +44,15 @@ interface Education {
   institution: string;
 }
 
+// The full inventory stays in JSON and on the website.
+const printSkills = new Set([
+  "Azure", "Microsoft 365", "Power Platform", "SharePoint", "Microsoft Purview", "Graph API",
+  "Power Apps", "Power Automate", "Azure Automation", "Terraform", "Office JavaScript API",
+  "Azure OpenAI", "GitHub Copilot", "Large Language Models", "Agentic AI Workflows",
+  "Power BI", "SQL", "DAX", "ETL Pipelines", "Governance Automation",
+  "Python", "PowerShell", "TypeScript", "JavaScript", "C#", "PowerFx",
+]);
+
 interface Skill {
   name: string;
   keywords: string[];
@@ -136,10 +145,10 @@ async function generateResumePDF(): Promise<void> {
       path: outputPath,
       format: "A4",
       margin: {
-        top: "0.4in",
-        right: "0.4in",
-        bottom: "0.4in",
-        left: "0.4in",
+        top: "0.55in",
+        right: "0.55in",
+        bottom: "0.55in",
+        left: "0.55in",
       },
       printBackground: true,
     });
@@ -168,169 +177,27 @@ function generateResumeHTML(
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${basics.name} - Resume</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-      line-height: 1.5;
-      color: #1f2937;
-      background: white;
-      padding: 0;
-    }
-
-    .container {
-      max-width: 8.5in;
-      margin: 0 auto;
-      background: white;
-    }
-
-    h1 {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 2px;
-      color: #111827;
-    }
-
-    .subtitle {
-      font-size: 14px;
-      color: #6b7280;
-      margin-bottom: 8px;
-    }
-
-    .contact-info {
-      font-size: 11px;
-      color: #4b5563;
-      margin-bottom: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .contact-info a {
-      color: #2563eb;
-      text-decoration: none;
-    }
-
-    .summary {
-      font-size: 11px;
-      line-height: 1.5;
-      margin-bottom: 10px;
-      color: #1f2937;
-    }
-
-    .header-divider {
-      border-top: 2px solid #2563eb;
-      margin-bottom: 10px;
-    }
-
-    section {
-      margin-bottom: 12px;
-    }
-
-    h2 {
-      font-size: 14px;
-      font-weight: 600;
-      color: #111827;
-      border-bottom: 2px solid #2563eb;
-      padding-bottom: 2px;
-      margin-bottom: 8px;
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-
-    .job, .edu {
-      margin-bottom: 10px;
-      page-break-inside: avoid;
-      break-inside: avoid;
-    }
-
-    .job-title, .edu-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: #111827;
-      margin-bottom: 2px;
-    }
-
-    .job-company, .edu-school {
-      font-size: 12px;
-      color: #2563eb;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .job-summary {
-      font-size: 11px;
-      color: #4b5563;
-      margin-bottom: 6px;
-    }
-
-    .highlights {
-      font-size: 11px;
-      color: #1f2937;
-      margin-left: 16px;
-      margin-top: 4px;
-    }
-
-    .highlights li {
-      margin-bottom: 3px;
-    }
-
-    .date {
-      font-size: 11px;
-      color: #6b7280;
-      margin-bottom: 4px;
-      font-weight: 500;
-    }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .skill-category {
-      border-left: 3px solid #2563eb;
-      padding-left: 12px;
-      background: #f3f4f6;
-      padding: 8px;
-      padding-left: 12px;
-      page-break-inside: avoid;
-    }
-
-    .skill-category-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: #111827;
-      margin-bottom: 6px;
-    }
-
-    .skill-keywords {
-      font-size: 10px;
-      color: #4b5563;
-      line-height: 1.4;
-    }
-
-    section {
-      margin-bottom: 12px;
-    }
-
-    h2 {
-      body {
-        margin: 0;
-        padding: 0;
-      }
-    }
-  .skills-grid { display:block }
-.skill-category { padding:0; margin:2px 0 }
-.skill-category-title,.skill-keywords { display:inline; line-height:1.25 }
-.skill-category-title::after {content:": "}
-li,.job-summary {line-height:1.3}
-</style>
+    * { margin: 0; padding: 0 }
+    body { font: 9.5pt/1.38 Arial, sans-serif; color: #26384a }
+    h1 { font-size: 24pt; letter-spacing: -.6pt; color: #10283e }
+    .subtitle { font-size: 12pt; font-weight: bold; color: #086477 }
+    .contact-info { display: flex; gap: 8px; margin: 9px 0 16px }
+    a { color: #075d77; text-underline-offset: 2px }
+    h2, .continued { font-size: 10pt; text-transform: uppercase; letter-spacing: 1.3pt;
+      color: #076275; border-bottom: 1px solid #8cb9c2; padding-bottom: 5px; margin: 19px 0 12px }
+    .continued { break-before: page; margin-top: 0; font-weight: bold }
+    .job { break-inside: avoid; margin-bottom: 18px }
+    .job-title { font-size: 11pt; font-weight: bold; color: #10283e }
+    .date { float: right; color: #455a70 }
+    .job-company { color: #086477; font-weight: bold; margin-top: 3px }
+    ul { padding-left: 18px; margin-top: 8px }
+    li { padding-left: 3px; margin-bottom: 6px }
+    li::marker { color: #086477 }
+    .skill-category { margin-bottom: 10px }
+    .skill-category-title,.skill-keywords { display: inline }
+    .skill-category-title { font-weight: bold }
+    .skill-category-title::after { content: " — " }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -358,11 +225,12 @@ li,.job-summary {line-height:1.3}
       ${work
         .map(
           (job, jobIdx) => `
+        ${jobIdx === 2 ? '<div class="continued">Earlier experience</div>' : ''}
         <div class="job">
           <div class="job-title">${job.position}</div>
           <div class="date">${formatDateRange(job.startDate, job.endDate)}</div>
           <div class="job-company">${job.name}</div>
-          ${job.summary ? `<div class="job-summary">${job.summary}</div>` : ""}
+
           ${
             job.highlights && job.highlights.length > 0
               ? `
@@ -408,14 +276,14 @@ li,.job-summary {line-height:1.3}
       skills && skills.length > 0
         ? `
     <section>
-      <h2>Skills</h2>
+      <h2>Selected technical skills</h2>
       <div class="skills-grid">
-        ${skills
+        ${skills.filter(skill => skill.keywords.some(keyword => printSkills.has(keyword)))
           .map(
             (skill) => `
           <div class="skill-category">
             <div class="skill-category-title">${skill.name}</div>
-            <div class="skill-keywords">${skill.keywords.join(", ")}</div>
+            <div class="skill-keywords">${skill.keywords.filter(keyword => printSkills.has(keyword)).join(", ")}</div>
           </div>
         `,
           )
