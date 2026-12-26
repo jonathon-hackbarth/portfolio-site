@@ -1,0 +1,89 @@
+import { launch } from "./browser";
+import { execFileSync } from "node:child_process";
+import { readFileSync, existsSync, mkdirSync } from "node:fs";
+import assert from "node:assert/strict";
+import axe from "axe-core";
+import data from "../public/resume.json";
+const browser = await launch();
+mkdirSync(".cache", { recursive: true });
+try {
+	for (const width of [390, 1440]) {
+		const page = await browser.newPage();
+		await page.setViewport({ width, height: 900 });
+		await page.setRequestInterception(true);
+		page.on("request", (req) => {
+			const url = new URL(req.url());
+			const path =
+				"dist" + (url.pathname === "/" ? "/index.html" : url.pathname);
+			if (url.origin !== "https://portfolio.test" || !existsSync(path))
+				return void req.abort();
+			void req.respond({
+				body: readFileSync(path),
+				contentType: path.endsWith(".css")
+					? "text/css"
+					: path.endsWith(".js")
+						? "text/javascript"
+						: path.endsWith(".html")
+							? "text/html"
+							: "image/webp",
+			});
+		});
+		await page.goto("https://portfolio.test/");
+		await page.evaluate(() =>
+			Promise.all(
+				document
+					.getAnimations()
+					.filter((a) => a.effect?.getTiming().iterations !== Infinity)
+					.map((a) => a.finished),
+			),
+		);
+		await page.screenshot({ path: `.cache/home-${width}.png` });
+		assert.equal(
+			await page.$eval("h1", (e) => e.textContent),
+			data.basics.name,
+		);
+		assert(
+			await page.evaluate(
+				() => document.documentElement.scrollWidth <= innerWidth,
+			),
+		);
+		const broken = await page.$$eval('a[href^="#"]', (links) =>
+			links
+				.filter((a) => !document.getElementById(a.hash.slice(1)))
+				.map((a) => a.hash),
+		);
+		assert.deepEqual(broken, []);
+		const resume = await page.$("#resume");
+		assert(resume);
+		const box = await resume.boundingBox();
+		assert(box);
+		await page.screenshot({
+			path: `.cache/resume-${width}.png`,
+			clip: { x: 0, y: box.y, width, height: 900 },
+		});
+		await page.addScriptTag({ content: axe.source });
+		const failures = await page.evaluate(async () =>
+			(await (window as unknown as Window & { axe: typeof axe }).axe.run()).violations.map(
+				(v) => [v.id, v.nodes.map((n) => n.target)],
+			),
+		);
+		assert.deepEqual(failures, []);
+	}
+} finally {
+	await browser.close();
+}
+const pdf = "dist/resume.pdf";
+const normalize = (s: string) => s.replace(/\s/g, "");
+const pages = execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8" }).split("\f");
+assert.match(pages[1], /^Earlier experience/i);
+for (const [index, job] of data.work.entries()) {
+	assert(normalize(pages[index < 2 ? 0 : 1]).includes(normalize(job.position)), job.position);
+}
+const content = normalize(pages.join(""));
+for (const job of data.work)
+	for (const bullet of job.highlights)
+		assert(content.includes(normalize(bullet)), bullet);
+assert.match(
+	execFileSync("pdfinfo", [pdf], { encoding: "utf8" }),
+	/^Pages:\s+2$/m,
+);

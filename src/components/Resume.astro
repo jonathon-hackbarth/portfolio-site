@@ -30,7 +30,7 @@ const { basics, work, skills } = resumeData;
           <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight">{basics.name}</h1>
           <p class="text-xl text-[var(--accent)] font-semibold">{basics.label}</p>
           
-          <div class="flex flex-wrap gap-3 text-sm">
+          <div class="resume-contacts flex flex-wrap gap-3 text-sm">
             <a href={`mailto:${basics.email}`} class="text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors">
               {basics.email}
             </a>
@@ -96,3 +96,37 @@ const { basics, work, skills } = resumeData;
     </div>
   </div>
 </section>
+
+<style>
+  #resume > div {
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+  @media (max-width: 640px) {
+    #resume .card {
+      padding: 1.25rem 1rem;
+    }
+    .resume-contacts {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .6rem 1rem;
+    }
+    .resume-contacts span:not(:nth-of-type(2)) { display: none; }
+    .resume-contacts span:nth-of-type(2) { grid-column: 1 / -1; }
+    .resume-contacts a:nth-of-type(-n+2) {
+      grid-column: 1 / -1;
+      overflow-wrap: anywhere;
+    }
+    #resume .experience-card {
+      padding: 1.25rem 0;
+      border: none;
+      border-top: 1px solid var(--border-card);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+    }
+    #resume .experience-card li { padding-left: 1.2rem; }
+    #resume .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
