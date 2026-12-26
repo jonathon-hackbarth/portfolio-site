@@ -1,5 +1,11 @@
 # Public roadmap
 
+## Next handoff
+
+PRs #12–15 passed combined local verification against the merged #11 tree.
+Review separately before release. Prioritize #16 and retest the export lockfile
+from #13 against dependency changes. Use one agent per the project instructions.
+
 [Milestone 1](https://github.com/jonathon-hackbarth/portfolio-site/milestone/1) tracks ownership and review. Check PRs before starting.
 
 - [x] #4 Local foundation, strict contract checks, browser and PDF regression tests, CI definition and templates.
