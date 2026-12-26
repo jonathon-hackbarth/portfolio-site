@@ -70,3 +70,7 @@ export function formatDateRange(startDate: string, endDate?: string): string {
 	const end = endDate ? formatDate(endDate) : "Present";
 	return `${start} – ${end}`;
 }
+
+export function certificateLink(c: { name: string; issuer: string; date: string; url: string }) {
+	return { name: `${c.name} — ${c.issuer}, ${c.date.slice(0, 4)}`, url: c.url };
+}

@@ -178,12 +178,23 @@ for (const job of data.work) {
 		assert(word.includes(text), text);
 	}
 }
-for (const link of [
+for (const cert of data.certificates) {
+	const label = cert.name + " — " + cert.issuer + ", " + cert.date.slice(0, 4);
+	assert(markdown.includes(label) && word.includes(label), label);
+	assert(content.includes(normalize(label)), label);
+}
+const annotations = execFileSync("pdfinfo", ["-url", pdf], { encoding: "utf8" })
+	.split("\n")
+	.flatMap(line => line.match(/^\s*\d+\s+Annotation\s+(\S+)/)?.[1] ?? []);
+const expectedLinks = [
 	data.basics.url,
 	"mailto:" + data.basics.email,
 	...data.basics.profiles.map((p) => p.url),
 	...data.projects.map((p) => p.url),
-]) {
+	...data.certificates.map((c) => c.url),
+];
+for (const link of expectedLinks) {
+	assert(annotations.includes(new URL(link).href), link);
 	assert(markdown.includes(link), link);
 	assert(relationships.includes(link), link);
 }

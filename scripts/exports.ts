@@ -7,8 +7,8 @@ import {
 	TextRun,
 } from "docx";
 import { writeFileSync } from "node:fs";
-import { printSkills, formatDateRange } from "./print";
-import { basics, work, skills, projects } from "../public/resume.json";
+import { certificateLink, printSkills, formatDateRange } from "./print";
+import { basics, work, skills, projects, certificates } from "../public/resume.json";
 
 const lines: string[] = [];
 const paragraphs: Paragraph[] = [];
@@ -86,6 +86,10 @@ row("Selected technical skills", "heading");
 for (const skill of skills) {
 	const keywords = skill.keywords.filter((k) => printSkills.has(k));
 	if (keywords.length) row(skill.name + " — " + keywords.join(", "));
+}
+if (certificates.length) {
+	row("Certifications", "heading");
+	links(certificates.map(certificateLink));
 }
 row("Projects", "heading");
 links(projects);
