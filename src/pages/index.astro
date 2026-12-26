@@ -7,6 +7,9 @@ import Hero from "../components/Hero.astro";
 import ImpactHighlights from "../components/ImpactHighlights.astro";
 import Resume from "../components/Resume.astro";
 import CodeSamples from "../components/CodeSamples.astro";
+import data from "../../content/career.json";
+import { caseStudyPaths } from "../../scripts/case-studies";
+const studies = caseStudyPaths(data);
 ---
 
 <Layout
@@ -20,6 +23,16 @@ import CodeSamples from "../components/CodeSamples.astro";
     <main id="main-content" class="flex-1 w-full">
       <Hero />
       <ImpactHighlights />
+      {studies.length > 0 && (
+        <section class="mx-auto max-w-3xl px-6 py-12">
+          <h2 class="mb-4 text-2xl font-bold">Architecture case studies</h2>
+          <ul>
+            {studies.map(({ params, props }) => (
+              <li><a class="underline" href={`/case-studies/${params.slug}/`}>{props.title}</a></li>
+            ))}
+          </ul>
+        </section>
+      )}
       <Resume />
       <CodeSamples />
     </main>
