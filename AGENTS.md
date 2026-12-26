@@ -33,3 +33,11 @@ Never trigger deployment, Gist writes, paid services or merges.
   blocked or idle. Never duplicate an existing PR.
 - Keep updates brief. Record decisions, remaining risks and the next action in
   project docs so a fresh milestone chat can start without the previous transcript.
+
+## Pull request descriptions
+
+Use the repository PR template even when opening a PR through an API or CLI.
+Lead with the decision Jonathon is making and why it matters in plain language.
+Give a concrete example when helpful. Distinguish automatic effects of merging
+from manual steps and future capabilities. State data, release and cost impact,
+verification results, remaining risks and follow-ups. Keep examples public-safe.
