@@ -2,10 +2,13 @@
 
 ## Next handoff
 
-PRs #12–15 and #17 merged before #16. The security branch replaces the
-Pages worker with static output. Review the Node version and local Pages
-checks before release. Track remaining SVG tooling findings in #18.
-Hosted routing and scheduled checks still need confirmation.
+PRs #12–15, #17 and #19 merged. Verify and Pages passed on #19.
+The #18 audit still reports two high and three moderate SVG tooling findings.
+At 8eaabdb GitHub reported main unprotected and no scheduled runs.
+Review protection and confirm scheduled execution before relying on them.
+The live site check hit a proxy denial and three external fetches failed
+from the review environment. Confirm live links, routing, response headers,
+performance, access controls and recovery from an authorized network.
 
 [Milestone 1](https://github.com/jonathon-hackbarth/portfolio-site/milestone/1) tracks ownership and review. Check PRs before starting.
 
@@ -22,4 +25,8 @@ Private ingestion, approval, tailoring and career intelligence belong in a separ
 
 ## Export progress (#6)
 
-All four formats now build together. Word and Markdown checks cover job titles, bullets and links. Verify certificate presentation and PDF annotations in follow-up work.
+All four formats build together. The #6 follow-up checks the approved
+certificate name, issuer and year in PDF, Word and Markdown alongside JSON.
+Poppler checks PDF link destinations and two-page output. Inspect Word
+pagination in the target viewer and check for visual clipping before closure.
+Keep #8 open for private evidence review and first approved rendering.

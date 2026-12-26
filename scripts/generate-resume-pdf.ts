@@ -45,7 +45,7 @@ interface Education {
   institution: string;
 }
 
-import { printSkills, formatDate, formatDateRange } from "./print";
+import { certificateLink, printSkills, formatDate, formatDateRange } from "./print";
 interface Skill {
   name: string;
   keywords: string[];
@@ -63,6 +63,7 @@ interface ResumeData {
   work?: Work[];
   education?: Education[];
   skills?: Skill[];
+  certificates: typeof source.certificates;
   projects?: Project[];
 }
 
@@ -80,7 +81,7 @@ async function generateResumePDF(): Promise<void> {
     const { basics, work, education, skills, projects } = resumeData;
 
     // Generate HTML from resume data
-    const html = generateResumeHTML(basics, work, education, skills, projects);
+    const html = generateResumeHTML(resumeData.certificates, basics, work, education, skills, projects);
 
     // Launch browser and generate PDF
     const browser = await launch();
@@ -110,6 +111,7 @@ async function generateResumePDF(): Promise<void> {
 }
 
 function generateResumeHTML(
+  certificates: ResumeData["certificates"],
   basics: Basics,
   work?: Work[],
   education?: Education[],
@@ -242,6 +244,13 @@ function generateResumeHTML(
     `
         : ""
     }
+
+    ${certificates.length ? `<section>
+      <h2>Certifications</h2>
+      ${certificates.map(certificateLink).map(({ name, url }) =>
+        `<a href="${url.replaceAll("&", "&amp;")}">${name.replaceAll("&", "&amp;")}</a>`
+      ).join(" · ")}
+    </section>` : ""}
 
     <!-- Projects -->
     ${
