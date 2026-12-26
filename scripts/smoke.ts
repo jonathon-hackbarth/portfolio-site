@@ -122,3 +122,26 @@ assert.match(
 	execFileSync("pdfinfo", [pdf], { encoding: "utf8" }),
 	/^Pages:\s+2$/m,
 );
+const markdown = readFileSync("dist/resume.md", "utf8");
+const extract = (entry: string) =>
+	execFileSync("unzip", ["-p", "dist/resume.docx", entry], { encoding: "utf8" })
+		.replaceAll("&amp;", "&")
+		.replaceAll("&apos;", "'")
+		.replaceAll("&quot;", '"');
+const word = extract("word/document.xml");
+const relationships = extract("word/_rels/document.xml.rels");
+for (const job of data.work) {
+	for (const text of [job.position, ...job.highlights]) {
+		assert(markdown.includes(text), text);
+		assert(word.includes(text), text);
+	}
+}
+for (const link of [
+	data.basics.url,
+	"mailto:" + data.basics.email,
+	...data.basics.profiles.map((p) => p.url),
+	...data.projects.map((p) => p.url),
+]) {
+	assert(markdown.includes(link), link);
+	assert(relationships.includes(link), link);
+}
