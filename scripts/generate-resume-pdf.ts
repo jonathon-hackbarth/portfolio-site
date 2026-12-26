@@ -86,7 +86,8 @@ async function generateResumePDF(): Promise<void> {
     const browser = await launch();
 
     const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: "networkidle0" });
+    await page.setContent(html);
+    await page.evaluate(async () => { await document.fonts.ready; });
 
     await page.pdf({
       path: outputPath,

@@ -7,6 +7,10 @@ import axe from "axe-core";
 import data from "../public/resume.json";
 for (const file of ["index.html", "resume.pdf", "resume.json", "sitemap-index.xml"])
 	assert(readFileSync(`dist/${file}`).length, file);
+// Pages falls back to SPA routing without a top-level 404 page.
+assert(readFileSync("dist/404.html", "utf8").includes('href="/"'));
+for (const file of ["_worker.js", "_routes.json"])
+	assert(!existsSync(`dist/${file}`), `Unexpected Pages runtime file: ${file}`);
 const headers = readFileSync("dist/_headers", "utf8");
 assert.match(headers, /^\/\*\s*$/m);
 assert.match(headers, /Content-Security-Policy: .*frame-ancestors 'none'/i);

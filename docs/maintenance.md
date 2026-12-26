@@ -5,14 +5,20 @@ content PRs, confirming public facts, and checking the generated resume links.
 Never bypass a failing validation or silently remove existing accomplishments.
 
 The Monday and manual Verify runs audit the lockfile independently of the
-build. High or critical findings fail the audit job. At base c6ec709,
-`npm audit` reported 2 critical (Astro and transitive Vite), 33 high and
-5 moderate findings. Review advisory ranges and build, development server
-and runtime exposure separately. Keep development servers private. Prioritize
-Astro and Vite remediation in a dedicated PR, inspect lockfile and install
-script changes, then rerun `npm ci`, `npm audit` and `npm run verify`.
-Avoid forced upgrades. Review outdated direct dependencies monthly with
-`npm outdated` and record deferred risks and owners in the tracking issue.
+build. High or critical findings fail the audit job. On main at 745b657 the #16 audit
+reported 2 critical, 49 high and 13 moderate findings. Astro 7.5.3 removes
+the critical AVIF optimization finding. Pinning the Vite major explicitly
+keeps Astro and Tailwind on one patched Vite (8.4.6). The Vite critical
+finding affected network-exposed dev servers. Keep development local.
+
+The updated lockfile has zero critical, two high and three moderate findings.
+The scheduled high-severity gate still fails. #18 tracks SVGO's css-what and
+domutils dependency chains, including the indirect Astro report. The build
+has no tracked SVG files and Pages runs no optimizer. Review any new SVG
+inputs for untrusted content. Check monthly for compatible upstream fixes.
+Do not force the suggested downgrade to Astro 5. After dependency changes
+review install scripts, run `npm ci`, `npm audit` and `npm run verify`, then
+use `npm run preview` to check downloads and missing paths locally.
 
 PR verification resolves homepage fragments and downloads locally. Scheduled
 and manual runs also GET distinct external homepage links with a ten-second

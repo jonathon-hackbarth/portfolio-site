@@ -9,7 +9,7 @@ process; Codex does not deploy or merge automatically.
 1. Record the candidate SHA and last healthy production deployment ID and SHA.
    Confirm branch protection, required reviews and successful Verify results.
    Review outstanding audit findings and external link warnings.
-2. Confirm Pages uses Node 22 and serves the static files from `dist/`.
+2. Confirm Pages honors `.node-version` (remove or update older NODE_VERSION overrides) and serves the static files from `dist/`.
    Local verification checks the homepage, sitemap, resume exports and selected
    rules in `_headers`. On an authorized preview, check the homepage on mobile
    and desktop, open both resume downloads and confirm their MIME types.

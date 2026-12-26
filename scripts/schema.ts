@@ -5,7 +5,7 @@ const t = z
 	.min(1)
 	.regex(/^[^<>]+$/);
 const url = t
-	.url()
+	.check(z.url())
 	.startsWith("https://")
 	.regex(/^[^"\s]+$/);
 const list = z.array(t).min(1);
@@ -31,7 +31,7 @@ export const schema = z
 				name: t,
 				label: t,
 				image: url,
-				email: t.email(),
+				email: t.check(z.email()),
 				phone: z.literal(""),
 				url,
 				summary: t,
@@ -100,7 +100,7 @@ export const schema = z
 				.strict(),
 		),
 		certificates: z.array(
-			z.object({ name: t, date: t.date(), issuer: t, url }).strict(),
+			z.object({ name: t, date: t.check(z.iso.date()), issuer: t, url }).strict(),
 		),
 		volunteer: empty,
 		education: empty,
