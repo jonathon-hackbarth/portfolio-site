@@ -23,4 +23,4 @@ UTC month. Set RESUME_AS_OF=YYYY-MM for a reproducible snapshot.
 
 npm run validate:data validates and generates ignored public/resume.json with
 plain string highlights. Run again after editing while the dev server runs.
-Never edit the generated file. npm run check:gist compares without writing.
+Never edit the generated file. Use /resume.json on the portfolio domain for integrations.

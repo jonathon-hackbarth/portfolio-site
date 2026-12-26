@@ -4,6 +4,8 @@ import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import axe from "axe-core";
 import data from "../public/resume.json";
+assert.deepEqual(JSON.parse(readFileSync('dist/resume.json', 'utf8')), data);
+assert.equal(data.meta.canonical, new URL('/resume.json', data.basics.url).href);
 const browser = await launch();
 mkdirSync(".cache", { recursive: true });
 try {
