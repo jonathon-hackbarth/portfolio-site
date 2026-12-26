@@ -9,6 +9,9 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      PUPPETEER_SKIP_DOWNLOAD: "true"
+      PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
