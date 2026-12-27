@@ -7,6 +7,10 @@ Required fields are `basics.name`, `basics.label`, `basics.summary`,
 `basics.url`, and for every work entry: `name`, `position`, `startDate`, and at
 least one `highlights` item. Skill groups require `name` and `keywords`.
 
+Set `meta.lastModified` to the date of the latest approved résumé content
+change, using `YYYY-MM-DDT00:00:00`. Keep that date on rebuilds and
+formatting-only updates.
+
 Only explicitly approved, already-public professional information belongs here.
 Do not add private history, compensation, credentials, confidential client data,
 or unpublished accomplishments. Schema validation runs before build and every
