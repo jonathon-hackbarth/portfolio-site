@@ -291,6 +291,11 @@ html.theme-dark {
   scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
 
+html.theme-dark #resume {
+  --accent: var(--accent-resume);
+  --accent-hover: var(--accent-resume-hover);
+}
+
 html.theme-dark .navbar {
   background: var(--bg-card);
   box-shadow: var(--shadow-card);

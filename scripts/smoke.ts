@@ -81,15 +81,22 @@ try {
 				document.documentElement.classList.contains("theme-dark")), dark);
 			assert.equal(await page.$eval("#theme-toggle", e =>
 				e.getAttribute("aria-pressed")), String(dark));
+			await page.evaluate(() =>
+				Promise.all(
+					document
+						.getAnimations()
+						.filter((a) => a.effect?.getTiming().iterations !== Infinity)
+						.map((a) => a.finished),
+				),
+			);
+			await page.addScriptTag({ content: axe.source });
+			const failures = await page.evaluate(async () =>
+				(
+					await (window as unknown as Window & { axe: typeof axe }).axe.run()
+				).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+			);
+			assert.deepEqual(failures, [], `axe at ${width}px, dark=${dark}: ${JSON.stringify(failures)}`);
 		}
-		await page.evaluate(() =>
-			Promise.all(
-				document
-					.getAnimations()
-					.filter((a) => a.effect?.getTiming().iterations !== Infinity)
-					.map((a) => a.finished),
-			),
-		);
 		await page.screenshot({ path: `.cache/home-${width}.png` });
 		assert.equal(
 			await page.$eval("h1", (e) => e.textContent),
@@ -133,13 +140,6 @@ try {
 			path: `.cache/resume-${width}.png`,
 			clip: { x: 0, y: box.y, width, height: 900 },
 		});
-		await page.addScriptTag({ content: axe.source });
-		const failures = await page.evaluate(async () =>
-			(
-				await (window as unknown as Window & { axe: typeof axe }).axe.run()
-			).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
-		);
-		assert.deepEqual(failures, []);
 	}
 } finally {
 	await browser.close();
