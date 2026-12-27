@@ -77,7 +77,7 @@ try {
 		assert(existsSync("dist" + new URL(data.basics.image).pathname));
 		// The primary action and its supporting evidence fit the first phone screen.
 		if (width === 390) {
-			for (const selector of ["#name", ".role", ".specialty", ".pdf", ".feature"]) {
+			for (const selector of ["#name", ".role", ".specialty", ".pdf", "#impact > .example"]) {
 				const box = await page.$eval(selector, el => el.getBoundingClientRect().toJSON());
 				assert(box.width && box.height && box.top >= 0 && box.bottom <= 844, selector);
 			}
@@ -181,10 +181,11 @@ try {
 		assert(await page.$("#more-work[open] #code-samples"));
 		const cards = await page.$$(".metric-card");
 		assert.deepEqual(await page.$$eval(".metric-card", links => links.map(a => a.getAttribute("href"))),
-			["#achievement-labor-savings", "#achievement-copilot-readiness", "#achievement-azure-terraform", "#achievement-mentoring"]);
-		const figure = await page.$eval(".result strong", el => el.textContent);
-		assert(figure && data.work.some(job => job.highlights.some(text =>
-			text.includes(figure + " in annual labor cost savings"))));
+			["#achievement-ai-terraform", "#achievement-ao-copilot-pilot", "#achievement-jira-workflow", "#achievement-mentoring"]);
+		assert.deepEqual(await page.$$eval("#impact > .example", links => links.map(link =>
+			document.querySelector(link.getAttribute("href") ?? "")?.closest(".experience-card")?.querySelector(".company-badge")?.textContent)),
+			["Alpha Omega", "Alpha Omega", "New York Life"]);
+		assert.equal((await page.$$("#history .metric-highlight > span[id]")).length, 30);
 		for (const card of cards) {
 			await card.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
 			await card.click();
@@ -222,7 +223,7 @@ try {
 		}
 		assert.deepEqual(await page.$$eval("#history .metric-highlight", items =>
 			items.map(el => [el.id, el.firstElementChild?.id, el.textContent?.trim()])),
-			work.flatMap(job => job.highlights.map(h => ["achievement-" + h.id, h.legacy, h.text])));
+			work.flatMap(job => job.highlights.map(h => ["achievement-" + h.id, ("legacy" in h ? h.legacy : undefined) ?? "", h.text])));
 		assert.equal((await page.$$("#history .experience-card")).length, work.length);
 		// Open a fresh bookmark. Reload can restore scroll position instead of
 		// navigating to the fragment, and the preceding test already opened it.
@@ -261,6 +262,9 @@ const extract = (entry: string) =>
 		.replaceAll("&apos;", "'")
 		.replaceAll("&quot;", '"');
 const word = extract("word/document.xml");
+assert.equal(word.match(/<w:tab w:val="right"/g)?.length, data.work.length);
+assert.equal(word.match(/<w:numPr>/g)?.length, data.work.flatMap(job => job.highlights).length);
+assert(word.includes('<w:pageBreakBefore/>') || word.includes('<w:pageBreakBefore w:val="true"/>'));
 const relationships = extract("word/_rels/document.xml.rels");
 for (const job of data.work) {
 	for (const text of [job.position, ...job.highlights]) {

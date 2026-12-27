@@ -7,25 +7,18 @@ function evidence(id: string) {
   const role = work.find(job => job.highlights.some(h => h.id === id));
   const item = role?.highlights.find(h => h.id === id);
   if (!role || !item) throw Error("Missing featured achievement " + id);
-  return { employer: role.name, href: "#achievement-" + item.id, text: item.text };
+  return { employer: role.name, href: "#achievement-" + item.id };
 }
 
-const lead = evidence("labor-savings");
-// Keep the figure and its unit together, sourced from the approved claim.
-const savings = lead.text.match(/(\$[\d,.]+[MK]?) in (annual labor cost savings)/);
-if (!savings) throw Error("Review the featured savings statement before publishing");
 const examples = [
-  ["copilot-readiness", "Microsoft 365 Copilot", "Data readiness and governance planning"],
-  ["azure-terraform", "Azure and Terraform", "Repeatable deployments across environments"],
+  ["ai-terraform", "AI-assisted engineering", "Introduced Terraform workflows that helped non-specialists contribute, while preserving expert review and sign-off."],
+  ["ao-copilot-pilot", "Controlled AI adoption", "Designed and launched a scoped Copilot pilot, bringing security, governance, training and technical implementation together."],
+  ["jira-workflow", "Repeatable team workflows", "Developed and taught an AI-assisted workflow using existing Jira automation. Peers reported less manual effort and better traceability."],
 ].map(([id, capability, title]) => ({ ...evidence(id), capability, title }));
 const leadership = evidence("mentoring");
 ---
 <section id="impact" aria-labelledby="impact-heading">
   <h2 id="impact-heading" class="sr-only">How I put technology to work</h2>
-  <a class="feature metric-card" href={lead.href}>
-    <span class="result"><strong>{savings[1]}</strong> {savings[2]}</span>
-    <span>Power Platform applications at {lead.employer} <span aria-hidden="true">↓</span></span>
-  </a>
   {examples.map(({ capability, title, href }) => (
     <a class="example metric-card" href={href}>
       <strong>{capability}</strong>
@@ -58,11 +51,8 @@ const leadership = evidence("mentoring");
 <style>
   #impact { border-top: 1px solid var(--line); }
   .metric-card { display: block; text-wrap: balance; }
-  .feature { padding-block: clamp(2rem, 5vw, 3.75rem) 1.6rem; }
-  .result { display: block; font: 500 clamp(1.5rem, 4.7vw, 2.2rem)/1.2 Georgia, serif;
-    letter-spacing: -.035em; margin-bottom: .8rem; text-wrap: balance; }
-  .result strong { font-size: 1.65em; font-weight: inherit; letter-spacing: -.06em; }
   .example { padding-block: 1.1rem; }
+  .example:first-of-type { margin-top: 1rem; }
   .example strong { display: block; font-size: 1.08rem; letter-spacing: -.015em; margin-bottom: .15rem; }
   .metric-card > span:last-child, p, small { color: var(--text-secondary); text-wrap: pretty; }
   [aria-hidden] { color: var(--ink); white-space: nowrap; }
@@ -72,5 +62,4 @@ const leadership = evidence("mentoring");
   article h3 { font-size: 1.1rem; font-weight: 600; }
   p { margin-block: .25rem .5rem; }
   #code-samples { scroll-margin-top: 2rem; }
-  @media (max-width: 550px) { .result strong { display: block; margin-bottom: .25rem; } }
 </style>

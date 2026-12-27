@@ -21,9 +21,8 @@ The home link uses the original single-frame `public/me-image.webp` directly.
 Its short hover and keyboard focus zoom runs only with motion enabled.
 The single reading column leads with the PDF. Native disclosures reveal
 other formats, more work and projects, and the full experience and skills.
-All content is present in the static HTML. The featured result comes from
-the labor-savings achievement. The build stops if the amount and unit need
-review. The personal projects keep their own descriptions, tags and links.
+All content is present in the static HTML. Three equal examples link to the Terraform workflow, Copilot pilot and Jira workflow.
+The build stops if any linked achievement is missing. The personal projects keep their own descriptions, tags and links.
 The portfolio entry avoids linking back to the current page.
 
 Three featured links and the leadership link inside More work and projects
@@ -35,5 +34,6 @@ Browser checks cover the first phone viewport, skip link, keyboard controls,
 download and profile order, all four evidence links, legacy fragment reloads,
 and axe with disclosures open and closed in both themes. With scripting off,
 checks exercise all three disclosures and compare every achievement and
-legacy anchor to the approved source. The export generators and case-study
-approval checks remain independent of these presentation choices.
+legacy anchor to the approved source. The PDF and Word exports place skills before the two most recent roles,
+then start earlier experience on page two. Word uses native lists, headings
+and right-aligned date tabs. Check pagination in Word when editing content.

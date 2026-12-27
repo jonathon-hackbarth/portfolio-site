@@ -24,7 +24,7 @@ import { work } from '../../content/career.json';
                   <ul>
                     {job.highlights.map((highlight) => {
                       return (
-                        <li id={`achievement-${highlight.id}`} class="metric-highlight"><span id={highlight.legacy}></span>{highlight.text}</li>
+                        <li id={`achievement-${highlight.id}`} class="metric-highlight"><span id={"legacy" in highlight ? highlight.legacy : undefined}></span>{highlight.text}</li>
                       );
                     })}
                   </ul>
