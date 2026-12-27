@@ -162,7 +162,25 @@ html.theme-dark {
   padding-inline: clamp(1.25rem, 6vw, 2rem);
 }
 .masthead { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; }
-.nav-profile { color: var(--ink); font: bold 1.55rem Georgia, serif; letter-spacing: -.08em; }
+.nav-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  color: var(--ink);
+  font: bold 1.55rem Georgia, serif;
+  letter-spacing: -.08em;
+}
+#profile-img {
+  width: clamp(3.75rem, 7vw, 5rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #profile-img { transition: transform var(--transition-fast); }
+  .nav-profile:is(:hover, :focus-visible) #profile-img { transform: scale(1.05); }
+}
 .theme-toggle:not([hidden]) {
   display: grid;
   place-items: center;

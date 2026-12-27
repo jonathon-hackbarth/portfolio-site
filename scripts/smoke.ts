@@ -20,6 +20,7 @@ const cors = headers.match(/^\s*Access-Control-Allow-Origin: (.+)$/im);
 assert.equal(cors?.[1].trim(), new URL(data.basics.url).origin);
 assert.deepEqual(JSON.parse(readFileSync('dist/resume.json', 'utf8')), data);
 assert.equal(data.meta.canonical, new URL('/resume.json', data.basics.url).href);
+assert(readFileSync("dist/me-image.webp").equals(readFileSync("src/assets/me-image.webp")));
 const browser = await launch();
 mkdirSync(".cache", { recursive: true });
 try {
@@ -45,6 +46,25 @@ try {
 			});
 		});
 		await page.goto("https://portfolio.test/");
+		const portrait = ".nav-profile img#profile-img";
+		assert(await page.$eval(portrait, async img => {
+			if (!(img instanceof HTMLImageElement)) return false;
+			await img.decode();
+			return img.getAttribute("src") === "/me-image.webp" && img.offsetWidth > 0;
+		}));
+		await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
+		await page.hover(portrait);
+		await page.waitForFunction(() => {
+			const image = document.querySelector<HTMLElement>("#profile-img");
+			return image && image.getBoundingClientRect().width > image.offsetWidth * 1.04;
+		}, { timeout: 3000 });
+		await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+		await page.waitForFunction(() => {
+			const image = document.querySelector("#profile-img");
+			return image?.matches(":hover") && getComputedStyle(image).transform === "none";
+		}, { timeout: 3000 });
+		await page.mouse.move(0, 0);
+		await page.emulateMediaFeatures([]);
 		const canonical = new URL("/", data.basics.url).href;
 		assert.equal(await page.$eval('link[rel="canonical"]', e => e.href), canonical);
 		for (const [selector, expected] of [
@@ -204,8 +224,10 @@ try {
 			items.map(el => [el.id, el.firstElementChild?.id, el.textContent?.trim()])),
 			work.flatMap(job => job.highlights.map(h => ["achievement-" + h.id, h.legacy, h.text])));
 		assert.equal((await page.$$("#history .experience-card")).length, work.length);
+		// Open a fresh bookmark. Reload can restore scroll position instead of
+		// navigating to the fragment, and the preceding test already opened it.
+		await page.goto("about:blank");
 		await page.goto("https://portfolio.test/#code-samples");
-		await page.reload();
 		await page.waitForSelector("#more-work[open] #code-samples", { visible: true, timeout: 3000 });
 		await page.close();
 	}

@@ -17,6 +17,8 @@ any on-demand routes.
 
 ## Résumé-first homepage (#7)
 
+The home link uses the original single-frame `public/me-image.webp` directly.
+Its short hover and keyboard focus zoom runs only with motion enabled.
 The single reading column leads with the PDF. Native disclosures reveal
 other formats, more work and projects, and the full experience and skills.
 All content is present in the static HTML. The featured result comes from

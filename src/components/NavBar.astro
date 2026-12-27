@@ -11,7 +11,10 @@ const initials = basics.name.split(" ").map(part => part[0]).join("");
 </a>
 
 <div class="masthead">
-  <a href="#hero" class="nav-profile" id="profile-img" aria-label={initials + " — " + basics.name + " home"}>{initials}</a>
+  <a href="#hero" class="nav-profile" aria-label={initials + " — " + basics.name + " home"}>
+    <img id="profile-img" src="/me-image.webp" width="747" height="1024" alt="" />
+    {initials}
+  </a>
   <button hidden
     id="theme-toggle"
     class="theme-toggle"
