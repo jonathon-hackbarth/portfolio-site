@@ -94,10 +94,10 @@ async function generateResumePDF(): Promise<void> {
       path: outputPath,
       format: "A4",
       margin: {
-        top: "0.55in",
-        right: "0.55in",
-        bottom: "0.55in",
-        left: "0.55in",
+        top: "0.50in",
+        right: "0.50in",
+        bottom: "0.50in",
+        left: "0.50in",
       },
       printBackground: true,
     });
@@ -129,22 +129,22 @@ function generateResumeHTML(
   <style>
     :root { --accent: #085bbe }
     * { margin: 0; padding: 0 }
-    body { font: 9.5pt/1.38 Arial, sans-serif; color: #26384a }
+    body { font: 9.5pt/1.22 Arial, sans-serif; color: #26384a }
     h1 { font-size: 24pt; letter-spacing: -.6pt; color: #10283e }
     .subtitle { font-size: 12pt; font-weight: bold; color: var(--accent) }
     .contact-info { display: flex; gap: 8px; margin: 9px 0 16px }
     a { color: var(--accent); text-underline-offset: 2px }
     h2, .continued { font-size: 10pt; text-transform: uppercase; letter-spacing: 1.3pt;
-      color: var(--accent); border-bottom: 1px solid #085bbe66; padding-bottom: 5px; margin: 19px 0 12px }
+      color: var(--accent); border-bottom: 1px solid #085bbe66; padding-bottom: 5px; margin: 14px 0 9px }
     .continued { break-before: page; margin-top: 0; font-weight: bold }
-    .job { break-inside: avoid; margin-bottom: 18px }
+    .job { break-inside: avoid; margin-bottom: 12px }
     .job-title { font-size: 11pt; font-weight: bold; color: #10283e }
     .date { float: right; color: #455a70 }
     .job-company { color: var(--accent); font-weight: bold; margin-top: 3px }
     ul { padding-left: 18px; margin-top: 8px }
-    li { padding-left: 3px; margin-bottom: 6px }
+    li { padding-left: 3px; margin-bottom: 3px }
     li::marker { color: var(--accent) }
-    .skill-category { margin-bottom: 10px }
+    .skill-category { margin-bottom: 4px }
     .skill-category-title,.skill-keywords { display: inline }
     .skill-category-title { font-weight: bold }
     .skill-category-title::after { content: " — " }
@@ -166,6 +166,29 @@ function generateResumeHTML(
     </div>
 
     <p class="summary">${basics.summary}</p>
+
+    <!-- Skills -->
+    ${
+      skills && skills.length > 0
+        ? `
+    <section>
+      <h2>Selected technical skills</h2>
+      <div class="skills-grid">
+        ${skills.filter(skill => skill.keywords.some(keyword => printSkills.has(keyword)))
+          .map(
+            (skill) => `
+          <div class="skill-category">
+            <div class="skill-category-title">${skill.name}</div>
+            <div class="skill-keywords">${skill.keywords.filter(keyword => printSkills.has(keyword)).join(", ")}</div>
+          </div>
+        `,
+          )
+          .join("")}
+      </div>
+    </section>
+    `
+        : ""
+    }
 
     <!-- Experience -->
     ${
@@ -217,29 +240,6 @@ function generateResumeHTML(
       `,
         )
         .join("")}
-    </section>
-    `
-        : ""
-    }
-
-    <!-- Skills -->
-    ${
-      skills && skills.length > 0
-        ? `
-    <section>
-      <h2>Selected technical skills</h2>
-      <div class="skills-grid">
-        ${skills.filter(skill => skill.keywords.some(keyword => printSkills.has(keyword)))
-          .map(
-            (skill) => `
-          <div class="skill-category">
-            <div class="skill-category-title">${skill.name}</div>
-            <div class="skill-keywords">${skill.keywords.filter(keyword => printSkills.has(keyword)).join(", ")}</div>
-          </div>
-        `,
-          )
-          .join("")}
-      </div>
     </section>
     `
         : ""

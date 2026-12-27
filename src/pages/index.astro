@@ -4,9 +4,8 @@ import resumeData from "../../public/resume.json";
 import Layout from "../layouts/Layout.astro";
 import NavBar from "../components/NavBar.astro";
 import Hero from "../components/Hero.astro";
-import ImpactHighlights from "../components/ImpactHighlights.astro";
+import Work from "../components/Work.astro";
 import Resume from "../components/Resume.astro";
-import CodeSamples from "../components/CodeSamples.astro";
 import data from "../../content/career.json";
 import { caseStudyPaths } from "../../scripts/case-studies";
 const studies = caseStudyPaths(data);
@@ -20,9 +19,9 @@ const studies = caseStudyPaths(data);
     <header>
       <NavBar />
     </header>
-    <main id="main-content" class="flex-1 w-full">
+    <main id="main-content" tabindex="-1" class="flex-1 w-full">
       <Hero />
-      <ImpactHighlights />
+      <Work />
       {studies.length > 0 && (
         <section class="mx-auto max-w-3xl px-6 py-12">
           <h2 class="mb-4 text-2xl font-bold">Architecture case studies</h2>
@@ -34,10 +33,9 @@ const studies = caseStudyPaths(data);
         </section>
       )}
       <Resume />
-      <CodeSamples />
     </main>
     <footer
-      class="py-12 text-center text-sm text-[var(--text-secondary)] bg-[var(--bg-card)] border-t border-[var(--border-card)]"
+      class="py-10 text-center text-sm text-[var(--text-secondary)]"
       role="contentinfo"
     >
       <p class="font-medium">&copy; {new Date().getFullYear()} {resumeData.basics.name}. All rights reserved.</p>

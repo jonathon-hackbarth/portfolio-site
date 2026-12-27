@@ -2,12 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Jonathon Hackbarth",
-    "label": "Solutions Architect & Technical Lead | Azure, Microsoft 365 & Copilot",
+    "label": "Enterprise AI · Cloud architecture · Technical leadership",
     "image": "https://jonathonhackbarth.com/og-image.webp",
     "email": "me@jonathonhackbarth.com",
     "phone": "",
     "url": "https://jonathonhackbarth.com",
-    "summary": "Hands-on solutions architect and technical lead with {years}+ years across technology services, engineering, and leadership. Specializes in Azure infrastructure, Microsoft 365, Power Platform, and secure Copilot readiness in regulated environments. Provides technical direction across two five-person teams, combining architecture, automation, data governance, and mentoring. Earlier enterprise work delivered $15M in annual labor savings and a 90% reduction in support tickets.",
+    "summary": "Solutions architect and technical lead with {years}+ years in technology services, engineering and leadership. Specializes in Microsoft 365, Azure and Power Platform, combining enterprise modernization with AI-assisted engineering, automation and governance. Earlier enterprise work delivered $15M in annual labor savings and a 90% reduction in support tickets.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -30,14 +30,46 @@
   },
   "work": [
     {
+      "name": "New York Life",
+      "position": "Corporate Vice President – Senior M365 Modern Workplace Engineer",
+      "startDate": "2026-11",
+      "summary": "Focus on Microsoft 365 messaging and workflow automation.",
+      "highlights": [
+        {
+          "id": "messaging-modernization",
+          "text": "Support enterprise messaging modernization, document architecture and troubleshoot Exchange."
+        },
+        {
+          "id": "distribution-list-design",
+          "text": "Designing automated distribution list workflows."
+        },
+        {
+          "id": "jira-workflow",
+          "text": "Designed a repeatable AI-assisted Jira workflow using existing automation and trained peers on its use. Peer feedback indicated reduced manual effort and improved traceability."
+        }
+      ]
+    },
+    {
       "name": "Alpha Omega",
       "location": "Remote",
       "description": "Technology and consulting company",
       "position": "Senior Microsoft Power Platform, SharePoint & Applications Developer III",
       "url": "https://www.alphaomega.com",
       "startDate": "2025-08",
-      "summary": "Technical lead for Azure application delivery and Microsoft 365 Copilot readiness. Provide architectural direction and technical leadership across two five-person teams, contributing to resource planning, work estimation, and delivery scheduling while remaining hands-on. Advance Office Add-In development toward production and lead M365 Copilot readiness through predeployment security assessment.",
+      "summary": "Technical lead for Azure application delivery and Microsoft 365 Copilot readiness. Provided architectural direction and technical leadership across two five-person teams, contributing to resource planning, work estimation, and delivery scheduling while remaining hands-on. Advanced Office Add-In development toward production and led M365 Copilot readiness through predeployment security assessment.",
       "highlights": [
+        {
+          "id": "ai-terraform",
+          "text": "Designed an AI-assisted Terraform working method that enabled non-specialists to iterate on infrastructure code using constrained, sanitized development contexts. Retained infrastructure specialists’ review and final sign-off."
+        },
+        {
+          "id": "ao-copilot-pilot",
+          "text": "Designed and carried a scoped Microsoft 365 Copilot pilot through launch, aligning data protection and access controls, administrative guardrails, user training, acceptable-use guidance and governance review. Enabled selected users to evaluate adoption, productivity and business value."
+        },
+        {
+          "id": "delivery-leadership",
+          "text": "Established Scrum reviews and structured tracking in GitHub Projects, coached teams and automated milestone reporting to leadership."
+        },
         {
           "id": "office-addin",
           "legacy": "job-0-highlight-0",
@@ -68,7 +100,8 @@
           "legacy": "job-0-highlight-5",
           "text": "Guided Azure environment hardening and partnered with security personnel on NIST-aligned controls, assessment documentation, and government change-review processes."
         }
-      ]
+      ],
+      "endDate": "2026-11"
     },
     {
       "name": "Best Buy",

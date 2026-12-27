@@ -55,9 +55,9 @@ export const schema = z
 					.object({
 						name: t,
 						position: t,
-						description: t,
-						url,
-						location: t,
+						description: t.optional(),
+						url: url.optional(),
+						location: t.optional(),
 						startDate: month,
 						endDate: month.optional(),
 						summary: t,

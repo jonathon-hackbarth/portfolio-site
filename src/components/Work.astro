@@ -1,0 +1,65 @@
+---
+import LinkArrow from "./LinkArrow.astro";
+import { basics, projects } from "../../public/resume.json";
+import { work } from "../../content/career.json";
+
+function evidence(id: string) {
+  const role = work.find(job => job.highlights.some(h => h.id === id));
+  const item = role?.highlights.find(h => h.id === id);
+  if (!role || !item) throw Error("Missing featured achievement " + id);
+  return { employer: role.name, href: "#achievement-" + item.id };
+}
+
+const examples = [
+  ["ai-terraform", "AI-assisted engineering", "Introduced Terraform workflows that helped non-specialists contribute, while preserving expert review and sign-off."],
+  ["ao-copilot-pilot", "Controlled AI adoption", "Designed and launched a scoped Copilot pilot, bringing security, governance, training and technical implementation together."],
+  ["jira-workflow", "Repeatable team workflows", "Developed and taught an AI-assisted workflow using existing Jira automation. Peers reported less manual effort and better traceability."],
+].map(([id, capability, title]) => ({ ...evidence(id), capability, title }));
+const leadership = evidence("mentoring");
+---
+<section id="impact" aria-labelledby="impact-heading">
+  <h2 id="impact-heading" class="sr-only">How I put technology to work</h2>
+  {examples.map(({ capability, title, href }) => (
+    <a class="example metric-card" href={href}>
+      <strong>{capability}</strong>
+      <span>{title} <span aria-hidden="true">↓</span></span>
+    </a>
+  ))}
+
+  <details id="more-work">
+    <summary>More work and projects</summary>
+    <a class="example metric-card" href={leadership.href}>
+      <strong>Technical leadership at {leadership.employer}</strong>
+      <span>Technical hiring evaluation and mentoring <span aria-hidden="true">↓</span></span>
+    </a>
+    <div id="code-samples">
+      <h3 id="projects-title" class="sr-only">Web applications and sites</h3>
+      {projects.map(project => {
+        const here = new URL(project.url).href === new URL(basics.url).href;
+        return (
+          <article>
+            <h3>{here ? project.name : <a href={project.url}>{project.name} <LinkArrow /></a>}</h3>
+            <p>{project.description}</p>
+            <small>{project.keywords.filter(k => k !== "GitHub API").slice(0, 3).join(" · ")}</small>
+          </article>
+        );
+      })}
+    </div>
+  </details>
+</section>
+
+<style>
+  #impact { border-top: 1px solid var(--line); }
+  .metric-card { display: block; text-wrap: balance; }
+  .example { padding-block: 1.1rem; }
+  .example:first-of-type { margin-top: 1rem; }
+  .example strong { display: block; font-size: 1.08rem; letter-spacing: -.015em; margin-bottom: .15rem; }
+  .metric-card > span:last-child, p, small { color: var(--text-secondary); text-wrap: pretty; }
+  [aria-hidden] { color: var(--ink); white-space: nowrap; }
+  .metric-card:hover strong, article a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  details { margin-top: 1.7rem; }
+  article { margin-block: 1.75rem; }
+  article h3 { font-size: 1.1rem; font-weight: 600; }
+  p { margin-block: .25rem .5rem; }
+  #code-samples { scroll-margin-top: 2rem; }
+</style>
