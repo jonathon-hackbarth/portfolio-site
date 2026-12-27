@@ -15,8 +15,8 @@ The existing weekly-rebuild workflow separately triggers production. Do not disp
 
 The browser smoke test runs axe after each saved theme reload at 390 and
 1440 pixels. Previously the scan ran only after switching back to light mode.
-On the local Chromium build, the dark scan flagged 14 elements before the
-change and none afterward. Light mode passed both widths. A separate dark
+On the original layout, 14 dark contrast failures fell to zero after the
+color adjustment. Light mode passed both widths. A separate dark
 check at 320 pixels also passed without horizontal overflow.
 
 | Dark résumé text | Before | After |
@@ -25,7 +25,8 @@ check at 320 pixels also passed without horizontal overflow.
 | Role label and four contact links | 4.04:1 | 5.81:1 |
 | Six company badges | 3.73:1 | 5.18:1 at 320 and 390 px, 5.31:1 at 1440 px |
 
-The section uses the existing dark résumé blue (#3291ff) in place of
-#0070f3. The PDF button uses dark text on the brighter fill and keeps white
-text in light mode. These are local automated checks of the rendered page.
+The table records the earlier contrast fix. The compact homepage keeps
+the dark résumé blue (#3291ff) for the PDF button against #0a0a0a.
+Its links and experience badges are scanned with the history both open
+and closed. These are local automated checks of the rendered page.
 They do not cover every interactive state or establish full WCAG compliance.

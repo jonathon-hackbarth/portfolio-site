@@ -1,0 +1,83 @@
+---
+import LinkArrow from "./LinkArrow.astro";
+import { basics, projects } from "../../public/resume.json";
+import { work } from "../../content/career.json";
+
+function evidence(id: string) {
+  const role = work.find(job => job.highlights.some(h => h.id === id));
+  const item = role?.highlights.find(h => h.id === id);
+  if (!role || !item) throw Error("Missing featured achievement " + id);
+  return { employer: role.name, href: "#achievement-" + item.id, text: item.text };
+}
+
+const lead = evidence("labor-savings");
+// Keep the figure and its unit together, sourced from the approved claim.
+const savings = lead.text.match(/(\$[\d,.]+[MK]?) in (annual labor cost savings)/);
+if (!savings) throw Error("Review the featured savings statement before publishing");
+const examples = [
+  ["copilot-readiness", "Microsoft 365 Copilot", "Planning data readiness and governance for a government tenant"],
+  ["azure-terraform", "Azure and Terraform", "Making deployments repeatable across development, QA and production"],
+  ["mentoring", "Technical leadership", "Helping an application team deliver features more independently"],
+].map(([id, capability, title]) => ({ ...evidence(id), capability, title }));
+---
+<section id="impact" aria-labelledby="impact-heading">
+  <h2 id="impact-heading">How I put technology to work</h2>
+  <a class="feature metric-card" href={lead.href}>
+    <div>
+      <small>{lead.employer}</small>
+      <h3>Enterprise applications on Power Platform</h3>
+      <span class="action">See the role and results <span aria-hidden="true">↓</span></span>
+    </div>
+    <div class="result"><strong>{savings[1]}</strong> {savings[2]}</div>
+  </a>
+
+  <div id="code-samples">
+    <h3 id="projects-title" class="sr-only">Web applications and sites</h3>
+    {projects.map(project => {
+      const here = new URL(project.url).href === new URL(basics.url).href;
+      return (
+        <article>
+          <small>{project.keywords.filter(k => k !== "GitHub API").slice(0, 3).join(" · ")}</small>
+          <h3>{here ? project.name : <a href={project.url}>{project.name} <LinkArrow /></a>}</h3>
+          <p>{project.description}</p>
+        </article>
+      );
+    })}
+  </div>
+  {examples.map(({ capability, title, employer, href }) => (
+    <a class="example metric-card" href={href}>
+      <span class="subject">{capability}<small>{employer}</small></span>
+      <span>{title}</span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </a>
+  ))}
+</section>
+
+<style>
+  small, .action, .arrow { font-weight: 600; color: var(--ink); }
+  small { display: block; font-size: .84rem; }
+  .feature {
+    display: grid; align-items: center; gap: 1.4rem;
+    padding: clamp(1.25rem, 4vw, 2.4rem);
+    border: 1px solid var(--line); border-radius: .9rem; background: var(--bg-card);
+  }
+  .feature h3 { margin: .5rem 0 1rem; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.2; max-width: 24ch; }
+  h3, .subject { font-weight: 650; letter-spacing: -.02em; }
+  .action { font-size: .92rem; }
+  .result { color: var(--text-secondary); border-top: 1px solid var(--line); padding-top: 1rem; }
+  .result strong { display: block; color: var(--ink); font: 500 clamp(3.2rem, 6vw, 4.6rem)/1.1 Georgia, serif; letter-spacing: -.045em; }
+  #code-samples { display: grid; gap: 1.4rem 3rem; padding-block: 2rem; }
+  article h3 { font-size: 1.22rem; margin-block: .35rem; }
+  p { color: var(--text-secondary); max-width: 44ch; }
+  .example { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; padding: 1.15rem 0; border-top: 1px solid var(--line); }
+  .example small { color: var(--text-secondary); font-weight: 400; letter-spacing: normal; }
+  .arrow { grid-area: 1 / 2 / 3; align-self: center; font-size: 1.2rem; }
+  .feature:hover .action, article a:hover, .example:hover .subject { text-decoration: underline; text-underline-offset: .2em; }
+  @media (min-width: 680px) {
+    .feature { grid-template-columns: 1.4fr 1fr; }
+    .result { border-top: none; border-left: 1px solid var(--line); padding: 0 0 0 12%; }
+    #code-samples { grid-template-columns: 1fr 1fr; }
+    .example { grid-template-columns: 28% 1fr auto; align-items: center; }
+    .arrow { grid-area: auto; }
+  }
+</style>

@@ -17,9 +17,11 @@ any on-demand routes.
 
 ## Résumé-first homepage (#7)
 
-The homepage puts the four downloads before contact links and selected
-projects. The portfolio project describes the current site without linking
-back to the same page. Outcome links point directly to stable achievement IDs.
+The homepage puts the four downloads before contact links and a single
+work section. Its featured result comes from the labor-savings achievement.
+The build stops if the amount and unit need review. Personal projects retain
+their own descriptions and links, separate from the employer's result.
+The portfolio card avoids linking back to itself. Four links use stable IDs.
 The experience disclosure keeps the full history in the static HTML. Both
 current and legacy achievement fragments open it and highlight the same row.
 

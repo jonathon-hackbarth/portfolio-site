@@ -89,9 +89,9 @@
 html.theme-dark {
   color-scheme: dark;
   /* Color System 2.0 - Dark Mode */
-  --paper: #101816;
-  --ink: #94dfc6;
-  --line: #34443e;
+  --paper: #0a0a0a;
+  --ink: var(--accent-resume);
+  --line: var(--bg-subtle);
   --bg-page: var(--paper);
   --bg-section-alt: #050505;
   --bg-card: #141414;
@@ -99,8 +99,8 @@ html.theme-dark {
   --bg-subtle: #222222;
   --text-primary: #ededed;
   --text-secondary: #a3a3a3;
-  --accent: #0070f3;
-  --accent-hover: #3291ff;
+  --accent: var(--accent-resume);
+  --accent-hover: var(--accent-resume-hover);
   --accent-light: #3291ff;
   --accent-glow: rgba(0, 112, 243, 0.3);
   
@@ -118,17 +118,8 @@ html.theme-dark {
   --border-card: rgb(255 255 255 / 0.08);
   --border-card-hover: var(--accent);
   
-  /* Dark Mode Shadows - much stronger with blue glow */
-  --shadow-card: 
-    0 2px 8px 0 rgb(0 0 0 / 0.4),
-    0 4px 16px -2px rgb(0 0 0 / 0.5),
-    0 0 0 1px rgb(255 255 255 / 0.06),
-    0 0 20px -8px rgb(0 112 243 / 0.2);
-  --shadow-card-hover:
-    0 8px 16px 0 rgb(0 0 0 / 0.5),
-    0 12px 32px -4px rgb(0 0 0 / 0.6),
-    0 0 0 1px rgb(255 255 255 / 0.1),
-    0 0 40px -8px rgb(0 112 243 / 0.3);
+  --shadow-card: 0 2px 8px rgb(0 0 0 / 0.4);
+  --shadow-card-hover: 0 8px 16px rgb(0 0 0 / 0.5);
   --shadow-lg:
     0 10px 15px -3px rgb(0 0 0 / 0.4),
     0 4px 6px -2px rgb(0 0 0 / 0.3),
@@ -222,10 +213,11 @@ html.theme-dark {
   scroll-margin-top: calc(var(--nav-height) + 1rem);
 }
 
-html.theme-dark #resume {
-  --accent: var(--accent-resume);
-  --accent-hover: var(--accent-resume-hover);
-}
+/* Reuse the original section colors on the compact homepage. */
+html.theme-dark #name,
+html.theme-dark .nav-profile { color: var(--accent-hero-hover); }
+html.theme-dark #code-samples { --ink: var(--accent-code); }
+html.theme-dark #impact { --ink: var(--accent-impact); }
 
 html.theme-dark .navbar {
   background: var(--bg-card);

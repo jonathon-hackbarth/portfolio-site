@@ -61,13 +61,13 @@ try {
 			assert(await page.$('#mobile-menu-toggle[aria-expanded="true"]'));
 			assert(await page.$('#mobile-menu a[href="#hero"]:focus'));
 			await page.keyboard.press("Tab");
-			assert(await page.$('#mobile-menu a[href="#code-samples"]:focus'));
+			assert(await page.$('#mobile-menu a[href="#impact"]:focus'));
 			await page.keyboard.press("Escape");
 			assert(await page.$('#mobile-menu-toggle[aria-expanded="false"]:focus'));
 			await page.keyboard.press("Space");
 			await page.keyboard.press("Tab");
 			await page.keyboard.press("Enter");
-			assert.equal(new URL(page.url()).hash, "#code-samples");
+			assert.equal(new URL(page.url()).hash, "#impact");
 			assert.equal(await page.$("#mobile-menu.open"), null);
 			await page.goto("https://portfolio.test/");
 		}
@@ -126,6 +126,11 @@ try {
 					"achievement-labor-savings",
 			),
 		);
+		assert.deepEqual(
+			await page.$$eval("#impact > h2", headings =>
+				headings.map(heading => heading.textContent)),
+			["How I put technology to work"],
+		);
 		const order = await page.$$eval("#hero nav a, #code-samples a", links =>
 			links.map(link => link.getAttribute("href")));
 		assert.deepEqual(order.slice(0, 4), ["/resume.pdf", "/resume.docx", "/resume.md", "/resume.json"]);
@@ -133,7 +138,11 @@ try {
 		assert.deepEqual(order.slice(5, 5 + data.basics.profiles.length), data.basics.profiles.map(p => p.url));
 		assert(await page.$("#history:not([open])"));
 		const cards = await page.$$(".metric-card");
-		assert.equal(cards.length,4);
+		assert.deepEqual(await page.$$eval(".metric-card", links => links.map(a => a.getAttribute("href"))),
+			["#achievement-labor-savings", "#achievement-copilot-readiness", "#achievement-azure-terraform", "#achievement-mentoring"]);
+		const figure = await page.$eval(".result strong", el => el.textContent);
+		assert(figure && data.work.some(job => job.highlights.some(text =>
+			text.includes(figure + " in annual labor cost savings"))));
 		for (const card of cards) {
 			await card.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
 			await card.click();
