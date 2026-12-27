@@ -136,6 +136,10 @@ try {
 		assert.deepEqual(order.slice(0, 4), ["/resume.pdf", "/resume.docx", "/resume.md", "/resume.json"]);
 		assert.equal(order[4], "mailto:" + data.basics.email);
 		assert.deepEqual(order.slice(5, 5 + data.basics.profiles.length), data.basics.profiles.map(p => p.url));
+		assert.deepEqual(order.slice(5 + data.basics.profiles.length), data.projects
+			.filter(project => new URL(project.url).href !== new URL(data.basics.url).href)
+			.map(project => project.url));
+		assert.equal((await page.$$("#hero a[download]")).length, 4);
 		assert(await page.$("#history:not([open])"));
 		const cards = await page.$$(".metric-card");
 		assert.deepEqual(await page.$$eval(".metric-card", links => links.map(a => a.getAttribute("href"))),

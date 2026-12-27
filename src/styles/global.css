@@ -14,9 +14,9 @@
 
 :root {
   color-scheme: light;
-  /* Color System 2.0 - Vibrant Tech (Light Mode) */
+  /* One teal accent for actions and focus in both themes. */
   --paper: #faf9f5;
-  --ink: #135949;
+  --ink: #096476;
   --line: #d9ddd6;
   --bg-page: var(--paper);
   --bg-section-alt: #f0f2f5;
@@ -25,21 +25,8 @@
   --bg-subtle: #e5e5e5;
   --text-primary: #0a0a0a;
   --text-secondary: #525252;
-  --accent: #085bbe; /* Vercel Blue - vibrant */
-  --accent-hover: #0761d1;
-  --accent-light: #3291ff;
-  --accent-glow: rgba(0, 112, 243, 0.25);
-  
-  /* Section-Specific Accent Colors */
-  --accent-hero: #08758c; /* Teal - Fresh, modern tech (darker for contrast) */
-  --accent-hero-hover: #0e7490;
-  --accent-impact: #a33509; /* Orange - Energetic, achievement-focused */
-  --accent-impact-hover: #ff5722;
-  --accent-resume: #0070f3; /* Blue - Professional, primary */
-  --accent-resume-hover: #0761d1;
-  --accent-code: #ff5252; /* Coral - Creative, approachable (darker for contrast) */
-  --accent-code-hover: #ff3838;
-  
+  --accent: var(--ink);
+
   /* Border System */
   --border-card: rgb(0 0 0 / 0.08);
   --border-card-hover: var(--accent);
@@ -58,11 +45,10 @@
   --shadow-xl:
     0 20px 25px -5px rgb(0 0 0 / 0.1),
     0 10px 10px -5px rgb(0 0 0 / 0.04);
-  --shadow-glow: 0 0 0 3px var(--accent-glow);
   
   /* Layout */
   --nav-height: 72px;
-  --container-max: 66rem;
+  --container-max: 63rem;
   
   /* Spacing System */
   --spacing-xs: 0.5rem;
@@ -90,7 +76,7 @@ html.theme-dark {
   color-scheme: dark;
   /* Color System 2.0 - Dark Mode */
   --paper: #0a0a0a;
-  --ink: var(--accent-resume);
+  --ink: #7bcbd5;
   --line: var(--bg-subtle);
   --bg-page: var(--paper);
   --bg-section-alt: #050505;
@@ -99,21 +85,8 @@ html.theme-dark {
   --bg-subtle: #222222;
   --text-primary: #ededed;
   --text-secondary: #a3a3a3;
-  --accent: var(--accent-resume);
-  --accent-hover: var(--accent-resume-hover);
-  --accent-light: #3291ff;
-  --accent-glow: rgba(0, 112, 243, 0.3);
-  
-  /* Section-Specific Accent Colors - Dark Mode */
-  --accent-hero: #0891b2; /* Teal - stays consistent */
-  --accent-hero-hover: #06b6d4;
-  --accent-impact: #ff8c42; /* Orange - Lighter for dark mode */
-  --accent-impact-hover: #ffaa6b;
-  --accent-resume: #3291ff; /* Blue - Lighter for dark mode */
-  --accent-resume-hover: #70b7ff;
-  --accent-code: #ff6b6b; /* Coral - Darker for better contrast in dark mode */
-  --accent-code-hover: #ff5252;
-  
+  --accent: var(--ink);
+
   /* Border System */
   --border-card: rgb(255 255 255 / 0.08);
   --border-card-hover: var(--accent);
@@ -211,17 +184,6 @@ html.theme-dark {
 #resume,
 #code-samples {
   scroll-margin-top: calc(var(--nav-height) + 1rem);
-}
-
-/* Reuse the original section colors on the compact homepage. */
-html.theme-dark #name,
-html.theme-dark .nav-profile { color: var(--accent-hero-hover); }
-html.theme-dark #code-samples { --ink: var(--accent-code); }
-html.theme-dark #impact { --ink: var(--accent-impact); }
-
-html.theme-dark .navbar {
-  background: var(--bg-card);
-  box-shadow: var(--shadow-card);
 }
 
 .navbar-inner {
@@ -399,13 +361,16 @@ html.theme-dark .navbar {
 .nav-profile { color: var(--ink); font: bold 1.65rem Georgia, serif; letter-spacing: -.08em; }
 .nav-link:hover { color: var(--ink); }
 #main-content { max-width: var(--container-max); margin-inline: auto; padding-inline: var(--spacing-md); }
-#main-content > section:not(#hero) { padding-block: 1.6rem; }
+#main-content > section:where(:not(#hero)) { padding-block: clamp(2rem, 4vw, 3.75rem); }
+#main-content > #impact { padding-bottom: 0; }
+#main-content > #resume { padding-block: clamp(1.2rem, 2vw, 2rem); }
 #main-content > section:not(:first-child) > h2 {
-  font: 500 clamp(1.75rem, 4vw, 2.15rem)/1.2 Georgia, serif;
+  font: 500 clamp(2rem, 4.3vw, 2.8rem)/1.14 Georgia, serif;
   letter-spacing: -.035em;
-  margin-bottom: 1.25rem;
+  text-wrap: balance;
+  margin-bottom: clamp(2.2rem, 5vw, 4.25rem);
 }
-#resume { border-top: 1px solid var(--line); }
+#impact, #resume { border-top: 1px solid var(--line); }
 #resume-heading, .metric-highlight { scroll-margin-top: calc(var(--nav-height) + 1rem); }
 :where(a, button, summary):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 

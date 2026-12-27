@@ -26,9 +26,9 @@ const examples = [
     <div>
       <small>{lead.employer}</small>
       <h3>Enterprise applications on Power Platform</h3>
-      <span class="action">See the role and results <span aria-hidden="true">↓</span></span>
     </div>
     <div class="result"><strong>{savings[1]}</strong> {savings[2]}</div>
+    <span class="action">See the role and results <span aria-hidden="true">↓</span></span>
   </a>
 
   <div id="code-samples">
@@ -37,9 +37,9 @@ const examples = [
       const here = new URL(project.url).href === new URL(basics.url).href;
       return (
         <article>
-          <small>{project.keywords.filter(k => k !== "GitHub API").slice(0, 3).join(" · ")}</small>
           <h3>{here ? project.name : <a href={project.url}>{project.name} <LinkArrow /></a>}</h3>
           <p>{project.description}</p>
+          <small>{project.keywords.filter(k => k !== "GitHub API").slice(0, 3).join(" · ")}</small>
         </article>
       );
     })}
@@ -54,30 +54,52 @@ const examples = [
 </section>
 
 <style>
-  small, .action, .arrow { font-weight: 600; color: var(--ink); }
-  small { display: block; font-size: .84rem; }
-  .feature {
-    display: grid; align-items: center; gap: 1.4rem;
-    padding: clamp(1.25rem, 4vw, 2.4rem);
-    border: 1px solid var(--line); border-radius: .9rem; background: var(--bg-card);
+  #impact { --work-gap: clamp(2.75rem, 5vw, 4.75rem); }
+  h3, .subject { font-weight: 600; letter-spacing: -.02em; }
+  small, p, .result { color: var(--text-secondary); }
+  small { display: block; font-size: .86rem; letter-spacing: normal; }
+  .action, .arrow { color: var(--ink); font-weight: 600; }
+  .feature, #code-samples { display: grid; column-gap: 8%; }
+  .feature { row-gap: 1.55rem; }
+  .feature small { text-transform: uppercase; letter-spacing: .1em; font-weight: 600; font-size: .76rem; }
+  .feature h3 {
+    margin-top: .6rem;
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    line-height: 1.25;
+    text-wrap: balance;
   }
-  .feature h3 { margin: .5rem 0 1rem; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.2; max-width: 24ch; }
-  h3, .subject { font-weight: 650; letter-spacing: -.02em; }
-  .action { font-size: .92rem; }
-  .result { color: var(--text-secondary); border-top: 1px solid var(--line); padding-top: 1rem; }
-  .result strong { display: block; color: var(--ink); font: 500 clamp(3.2rem, 6vw, 4.6rem)/1.1 Georgia, serif; letter-spacing: -.045em; }
-  #code-samples { display: grid; gap: 1.4rem 3rem; padding-block: 2rem; }
-  article h3 { font-size: 1.22rem; margin-block: .35rem; }
-  p { color: var(--text-secondary); max-width: 44ch; }
-  .example { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; padding: 1.15rem 0; border-top: 1px solid var(--line); }
-  .example small { color: var(--text-secondary); font-weight: 400; letter-spacing: normal; }
+  .result strong {
+    display: block;
+    color: var(--text-primary);
+    font: 500 clamp(3.8rem, 7vw, 5.8rem)/1.08 Georgia, serif;
+    letter-spacing: -.05em;
+  }
+  .action { font-size: .95rem; }
+  #code-samples {
+    margin-top: var(--work-gap);
+    border-top: 1px solid var(--line);
+    padding-block: var(--work-gap);
+    row-gap: 2.5rem;
+  }
+  article { display: flex; flex-direction: column; }
+  article small { margin-top: auto; }
+  article h3 { font-size: 1.32rem; }
+  p { max-width: 39ch; margin-block: .6rem 1rem; line-height: 1.65; }
+  .example {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .65rem 1.25rem;
+    padding-block: clamp(1.5rem, 2.7vw, 2.15rem);
+    border-top: 1px solid var(--line);
+  }
+  .example small { margin-top: .15rem; font-weight: 400; }
+  .example > span:nth-child(2) { max-width: 58ch; text-wrap: balance; color: var(--text-secondary); }
   .arrow { grid-area: 1 / 2 / 3; align-self: center; font-size: 1.2rem; }
   .feature:hover .action, article a:hover, .example:hover .subject { text-decoration: underline; text-underline-offset: .2em; }
   @media (min-width: 680px) {
-    .feature { grid-template-columns: 1.4fr 1fr; }
-    .result { border-top: none; border-left: 1px solid var(--line); padding: 0 0 0 12%; }
-    #code-samples { grid-template-columns: 1fr 1fr; }
-    .example { grid-template-columns: 28% 1fr auto; align-items: center; }
+    .feature, #code-samples { grid-template-columns: 1fr 1fr; }
+    .result { grid-area: 1 / 2 / 3; align-self: center; }
+    .example { grid-template-columns: 32% 1fr auto; align-items: center; }
     .arrow { grid-area: auto; }
   }
 </style>
