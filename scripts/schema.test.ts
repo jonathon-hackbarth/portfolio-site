@@ -16,6 +16,12 @@ for (const [name, change] of Object.entries({
 	);
 }
 import { experience, exportResume } from "./career";
+test("résumé revision date stays fixed across export months", () => {
+	const source = schema.parse(data);
+	for (const month of ["2026-12", "2027-12"]) {
+		assert.equal(exportResume(source, month).meta.lastModified, data.meta.lastModified);
+	}
+});
 test("count complete years excluding gaps, overlaps and future time", () => {
 	assert.equal(
 		experience(
