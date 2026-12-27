@@ -25,7 +25,7 @@ check at 320 pixels also passed without horizontal overflow.
 | Role label and four contact links | 4.04:1 | 5.81:1 |
 | Six company badges | 3.73:1 | 5.18:1 at 320 and 390 px, 5.31:1 at 1440 px |
 
-The table records the earlier contrast fix. The résumé-first design now
+The table records the earlier contrast fix. The single-column design
 uses one teal accent for links, keyboard focus and the PDF button. Local
 Chromium measured 6.43:1 for the light button (#096476 on #faf9f5)
 and 10.69:1 for dark (#7bcbd5 on #0a0a0a).

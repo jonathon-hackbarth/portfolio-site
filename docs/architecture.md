@@ -17,15 +17,21 @@ any on-demand routes.
 
 ## Résumé-first homepage (#7)
 
-The homepage puts the four downloads before contact links and a single
-work section. Its featured result comes from the labor-savings achievement.
-The build stops if the amount and unit need review. Personal projects retain
-their own descriptions and links, separate from the employer's result.
-The portfolio card avoids linking back to itself. Four links use stable IDs.
-The experience disclosure keeps the full history in the static HTML. Both
-current and legacy achievement fragments open it and highlight the same row.
+The single reading column leads with the PDF. Native disclosures reveal
+other formats, more work and projects, and the full experience and skills.
+All content is present in the static HTML. The featured result comes from
+the labor-savings achievement. The build stops if the amount and unit need
+review. The personal projects keep their own descriptions, tags and links.
+The portfolio entry avoids linking back to the current page.
 
-Browser checks cover download and profile order, mobile menu keys, outcome
-targets, legacy fragment reloads, and axe with experience open and closed
-in both themes. Keep the export generators and case-study approval checks
-independent of these presentation choices.
+Three featured links and the leadership link inside More work and projects
+use stable achievement IDs. Both current and legacy achievement fragments
+open the history panel. The script highlights the matching row and moves
+focus there. The project fragment remains inside its native disclosure.
+
+Browser checks cover the first phone viewport, skip link, keyboard controls,
+download and profile order, all four evidence links, legacy fragment reloads,
+and axe with disclosures open and closed in both themes. With scripting off,
+checks exercise all three disclosures and compare every achievement and
+legacy anchor to the approved source. The export generators and case-study
+approval checks remain independent of these presentation choices.

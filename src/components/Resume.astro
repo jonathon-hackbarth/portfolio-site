@@ -8,7 +8,7 @@ import { work } from '../../content/career.json';
 <section id="resume" aria-labelledby="resume-heading">
   <details id="history">
     <summary id="resume-heading">Full experience and skills</summary>
-    <div class="card">
+    <div class="history-body">
       <p>{basics.summary}</p>
       {work && work.length > 0 && (
         <div class="border-b border-[var(--border-card)]">
@@ -38,7 +38,7 @@ import { work } from '../../content/career.json';
       {skills && skills.length > 0 && (
         <div class="">
           <h2 class="text-2xl pt-8 pb-8 font-bold text-[var(--text-primary)] tracking-tight">Skills</h2>
-          <div class="skills-grid">
+          <div class="skills">
             {skills.map((skillGroup) => (
               <div class="skill-card">
                 <h3 class="skill-title">{skillGroup.name}</h3>
@@ -56,11 +56,17 @@ import { work } from '../../content/career.json';
   const historyPanel = document.querySelector<HTMLDetailsElement>("#history");
   function revealExperience() {
     const target = document.getElementById(location.hash.slice(1));
-    const item = target?.closest(".metric-highlight");
+    const item = target?.closest<HTMLElement>(".metric-highlight");
+    const panel = target?.closest("details");
+    if (panel) panel.open = true;
     document.querySelector(".metric-highlight.active")?.classList.remove("active");
     if (!historyPanel || !target || !(historyPanel.contains(target) || target.id === "resume")) return;
     historyPanel.open = true;
-    item?.classList.add("active");
+    if (item) {
+      item.classList.add("active");
+      item.tabIndex = -1;
+      item.focus({ preventScroll: true });
+    }
     (item || target).scrollIntoView({ block: item ? "center" : "start" });
   }
   window.addEventListener("hashchange", revealExperience);
@@ -73,20 +79,6 @@ import { work } from '../../content/career.json';
 </script>
 
 <style>
-  summary { cursor: pointer; font-size: 1.1rem; font-weight: 600; color: var(--ink); padding-block: 1rem; }
-  summary:hover { text-decoration: underline; }
-  .card { padding: clamp(1rem, 4vw, 2.5rem); }
-  @media (max-width: 640px) {
-    #resume .experience-card {
-      padding: 1.25rem 0;
-      border: none;
-      border-top: 1px solid var(--border-card);
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      transform: none;
-    }
-    #resume .experience-card li { padding-left: 1.2rem; }
-    #resume .skills-grid { grid-template-columns: 1fr; }
-  }
+  .history-body { padding-block: 1rem; }
+  .skill-card { margin-bottom: 1.5rem; }
 </style>

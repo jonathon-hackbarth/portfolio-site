@@ -5,6 +5,7 @@ import { readFileSync, existsSync, mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import axe from "axe-core";
 import data from "../public/resume.json";
+import { work } from "../content/career.json";
 for (const file of ["index.html", "resume.pdf", "resume.json", "sitemap-index.xml"])
 	assert(readFileSync(`dist/${file}`).length, file);
 // Pages falls back to SPA routing without a top-level 404 page.
@@ -24,7 +25,7 @@ mkdirSync(".cache", { recursive: true });
 try {
 	for (const width of [390, 1440]) {
 		const page = await browser.newPage();
-		await page.setViewport({ width, height: 900 });
+		await page.setViewport({ width, height: width === 390 ? 844 : 900 });
 		await page.setRequestInterception(true);
 		page.on("request", (req) => {
 			const url = new URL(req.url());
@@ -54,28 +55,38 @@ try {
 			assert.equal(await page.$eval(selector, e => e.content), expected);
 		}
 		assert(existsSync("dist" + new URL(data.basics.image).pathname));
+		// The primary action and its supporting evidence fit the first phone screen.
 		if (width === 390) {
-			const toggle = "#mobile-menu-toggle";
-			await page.focus(toggle);
-			await page.keyboard.press("Enter");
-			assert(await page.$('#mobile-menu-toggle[aria-expanded="true"]'));
-			assert(await page.$('#mobile-menu a[href="#hero"]:focus'));
-			await page.keyboard.press("Tab");
-			assert(await page.$('#mobile-menu a[href="#impact"]:focus'));
-			await page.keyboard.press("Escape");
-			assert(await page.$('#mobile-menu-toggle[aria-expanded="false"]:focus'));
-			await page.keyboard.press("Space");
-			await page.keyboard.press("Tab");
-			await page.keyboard.press("Enter");
-			assert.equal(new URL(page.url()).hash, "#impact");
-			assert.equal(await page.$("#mobile-menu.open"), null);
-			await page.goto("https://portfolio.test/");
+			for (const selector of ["#name", ".role", ".specialty", ".pdf", ".feature"]) {
+				const box = await page.$eval(selector, el => el.getBoundingClientRect().toJSON());
+				assert(box.width && box.height && box.top >= 0 && box.bottom <= 844, selector);
+			}
 		}
+		await page.keyboard.press("Tab");
+		assert(await page.$('a[href="#main-content"]:focus'));
+		await page.keyboard.press("Enter");
+		await page.waitForSelector("#main-content:focus", { timeout: 3000 });
+		await page.keyboard.press("Tab");
+		assert(await page.$(".pdf:focus"));
+		await page.keyboard.press("Tab");
+		assert(await page.$("#formats > summary:focus"));
+		await page.keyboard.press("Space");
+		await page.keyboard.press("Tab");
+		assert(await page.$('#formats a[href="/resume.docx"]:focus'));
+		await page.focus("#more-work > summary");
+		await page.keyboard.press("Enter");
+		await page.keyboard.press("Tab");
+		assert(await page.$('#more-work a[href="#achievement-mentoring"]:focus'));
+		await page.keyboard.press("Enter");
+		await page.waitForSelector("#history[open] #achievement-mentoring:focus", { timeout: 3000 });
+		await page.goto("https://portfolio.test/");
+		await page.reload();
 		for (const dark of [true, false]) {
 			await page.emulateMediaFeatures([
 				{ name: "prefers-color-scheme", value: dark ? "light" : "dark" },
 			]);
-			await page.click("#theme-toggle");
+			await page.focus("#theme-toggle");
+			await page.keyboard.press("Space");
 			await page.reload();
 			assert.equal(await page.evaluate(() =>
 				document.documentElement.classList.contains("theme-dark")), dark);
@@ -91,7 +102,9 @@ try {
 			);
 			await page.addScriptTag({ content: axe.source });
 			for (const expanded of [false, true]) {
-				await page.$eval("details", (panel, open) => { panel.open = open; }, expanded);
+				await page.$$eval("details", (panels, open) => {
+					for (const panel of panels) panel.open = open;
+				}, expanded);
 				const failures = await page.evaluate(async () =>
 					(
 						await (window as unknown as Window & { axe: typeof axe }).axe.run()
@@ -100,7 +113,9 @@ try {
 				assert.deepEqual(failures, [], `axe at ${width}px, dark=${dark}, expanded=${expanded}: ${JSON.stringify(failures)}`);
 				assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 			}
-			await page.$eval("details", panel => { panel.open = false; });
+			await page.$$eval("details", panels => {
+				for (const panel of panels) panel.open = false;
+			});
 		}
 		await page.screenshot({ path: `.cache/home-${width}.png` });
 		assert.equal(
@@ -140,7 +155,10 @@ try {
 			.filter(project => new URL(project.url).href !== new URL(data.basics.url).href)
 			.map(project => project.url));
 		assert.equal((await page.$$("#hero a[download]")).length, 4);
-		assert(await page.$("#history:not([open])"));
+		assert.equal((await page.$$("details[open]")).length, 0);
+		assert.equal((await page.$$("#impact > .metric-card")).length, 3);
+		await page.click("#more-work > summary");
+		assert(await page.$("#more-work[open] #code-samples"));
 		const cards = await page.$$(".metric-card");
 		assert.deepEqual(await page.$$eval(".metric-card", links => links.map(a => a.getAttribute("href"))),
 			["#achievement-labor-savings", "#achievement-copilot-readiness", "#achievement-azure-terraform", "#achievement-mentoring"]);
@@ -154,7 +172,7 @@ try {
 			await page.waitForSelector(`#history[open] ${href}.metric-highlight.active`, { timeout: 3000 });
 			await page.waitForFunction(() => {
 				const rect = document.querySelector(".metric-highlight.active")?.getBoundingClientRect();
-				return rect && rect.top >= 72 && rect.bottom <= innerHeight;
+				return rect && rect.top >= 0 && rect.bottom <= innerHeight;
 			}, { timeout: 3000 });
 		}
 		await page.goto("https://portfolio.test/#job-2-highlight-0");
@@ -168,6 +186,28 @@ try {
 			path: `.cache/resume-${width}.png`,
 			clip: { x: 0, y: box.y, width, height: 900 },
 		});
+
+		// The initial document must be useful even if client scripts never run.
+		await page.setJavaScriptEnabled(false);
+		await page.goto("https://portfolio.test/");
+		await page.reload();
+		for (const id of ["formats", "more-work", "history"]) {
+			await page.focus(`#${id} > summary`);
+			await page.keyboard.press("Enter");
+			assert(await page.$(`#${id}[open]`));
+		}
+		for (const selector of ["#formats a", "#code-samples article", "#history .experience-card"]) {
+			assert(await page.$$eval(selector, elements =>
+				elements.length > 0 && elements.every(el => el.getClientRects().length > 0)));
+		}
+		assert.deepEqual(await page.$$eval("#history .metric-highlight", items =>
+			items.map(el => [el.id, el.firstElementChild?.id, el.textContent?.trim()])),
+			work.flatMap(job => job.highlights.map(h => ["achievement-" + h.id, h.legacy, h.text])));
+		assert.equal((await page.$$("#history .experience-card")).length, work.length);
+		await page.goto("https://portfolio.test/#code-samples");
+		await page.reload();
+		await page.waitForSelector("#more-work[open] #code-samples", { visible: true, timeout: 3000 });
+		await page.close();
 	}
 } finally {
 	await browser.close();
