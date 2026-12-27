@@ -22,6 +22,7 @@ const studies = caseStudyPaths(data);
     </header>
     <main id="main-content" class="flex-1 w-full">
       <Hero />
+      <CodeSamples />
       <ImpactHighlights />
       {studies.length > 0 && (
         <section class="mx-auto max-w-3xl px-6 py-12">
@@ -34,10 +35,9 @@ const studies = caseStudyPaths(data);
         </section>
       )}
       <Resume />
-      <CodeSamples />
     </main>
     <footer
-      class="py-12 text-center text-sm text-[var(--text-secondary)] bg-[var(--bg-card)] border-t border-[var(--border-card)]"
+      class="py-6 text-center text-sm text-[var(--text-secondary)] bg-[var(--bg-card)] border-t border-[var(--border-card)]"
       role="contentinfo"
     >
       <p class="font-medium">&copy; {new Date().getFullYear()} {resumeData.basics.name}. All rights reserved.</p>

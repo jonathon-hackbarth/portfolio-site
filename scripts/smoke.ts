@@ -61,13 +61,13 @@ try {
 			assert(await page.$('#mobile-menu-toggle[aria-expanded="true"]'));
 			assert(await page.$('#mobile-menu a[href="#hero"]:focus'));
 			await page.keyboard.press("Tab");
-			assert(await page.$('#mobile-menu a[href="#impact"]:focus'));
+			assert(await page.$('#mobile-menu a[href="#code-samples"]:focus'));
 			await page.keyboard.press("Escape");
 			assert(await page.$('#mobile-menu-toggle[aria-expanded="false"]:focus'));
 			await page.keyboard.press("Space");
 			await page.keyboard.press("Tab");
 			await page.keyboard.press("Enter");
-			assert.equal(new URL(page.url()).hash, "#impact");
+			assert.equal(new URL(page.url()).hash, "#code-samples");
 			assert.equal(await page.$("#mobile-menu.open"), null);
 			await page.goto("https://portfolio.test/");
 		}
@@ -90,12 +90,17 @@ try {
 				),
 			);
 			await page.addScriptTag({ content: axe.source });
-			const failures = await page.evaluate(async () =>
-				(
-					await (window as unknown as Window & { axe: typeof axe }).axe.run()
-				).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
-			);
-			assert.deepEqual(failures, [], `axe at ${width}px, dark=${dark}: ${JSON.stringify(failures)}`);
+			for (const expanded of [false, true]) {
+				await page.$eval("details", (panel, open) => { panel.open = open; }, expanded);
+				const failures = await page.evaluate(async () =>
+					(
+						await (window as unknown as Window & { axe: typeof axe }).axe.run()
+					).violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+				);
+				assert.deepEqual(failures, [], `axe at ${width}px, dark=${dark}, expanded=${expanded}: ${JSON.stringify(failures)}`);
+				assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+			}
+			await page.$eval("details", panel => { panel.open = false; });
 		}
 		await page.screenshot({ path: `.cache/home-${width}.png` });
 		assert.equal(
@@ -121,17 +126,27 @@ try {
 					"achievement-labor-savings",
 			),
 		);
+		const order = await page.$$eval("#hero nav a, #code-samples a", links =>
+			links.map(link => link.getAttribute("href")));
+		assert.deepEqual(order.slice(0, 4), ["/resume.pdf", "/resume.docx", "/resume.md", "/resume.json"]);
+		assert.equal(order[4], "mailto:" + data.basics.email);
+		assert.deepEqual(order.slice(5, 5 + data.basics.profiles.length), data.basics.profiles.map(p => p.url));
+		assert(await page.$("#history:not([open])"));
 		const cards = await page.$$(".metric-card");
 		assert.equal(cards.length,4);
 		for (const card of cards) {
+			await card.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
 			await card.click();
-			await page.waitForSelector(".metric-highlight.active", { timeout: 3000 });
-			await page.evaluate(() =>
-				document
-					.querySelectorAll(".metric-highlight.active")
-					.forEach((el) => { el.classList.remove("active"); }),
-			);
+			const href = await card.evaluate(el => el.getAttribute("href"));
+			await page.waitForSelector(`#history[open] ${href}.metric-highlight.active`, { timeout: 3000 });
+			await page.waitForFunction(() => {
+				const rect = document.querySelector(".metric-highlight.active")?.getBoundingClientRect();
+				return rect && rect.top >= 72 && rect.bottom <= innerHeight;
+			}, { timeout: 3000 });
 		}
+		await page.goto("https://portfolio.test/#job-2-highlight-0");
+		await page.reload();
+		await page.waitForSelector("#history[open] #achievement-labor-savings.active");
 		const resume = await page.$("#resume");
 		assert(resume);
 		const box = await resume.boundingBox();

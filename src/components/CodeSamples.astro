@@ -1,16 +1,31 @@
 ---
-import { projects } from "../../public/resume.json";
+import LinkArrow from "./LinkArrow.astro";
+import { basics, projects } from "../../public/resume.json";
 ---
-<section id="code-samples" class="py-16 max-w-5xl mx-auto px-6">
-  <h2 class="text-3xl font-bold mb-6">Selected projects</h2>
-  <div class="grid gap-6 md:grid-cols-2">
-    {projects.map(project => (
-      <article class="rounded-xl border border-[var(--border-card)] p-6">
-        <h3 class="font-bold text-xl"><a class="underline" href={project.url}>{project.name}</a></h3>
-        <p class="my-3">{project.description}</p>
-        <p class="text-sm">{project.keywords.join(" · ")}</p>
-      </article>
-    ))}
+<section id="code-samples" aria-labelledby="projects-title">
+  <h2 id="projects-title">Selected projects</h2>
+  <div class="projects">
+    {projects.map(project => {
+      const here = new URL(project.url).href === new URL(basics.url).href;
+      return (
+        <article>
+          <h3>
+            {here ? project.name : <a href={project.url}>{project.name} <LinkArrow /></a>}
+          </h3>
+          <p>{project.description}</p>
+          <small>{project.keywords.filter(k => k !== "GitHub API").slice(0, 3).join(" · ")}</small>
+        </article>
+      );
+    })}
   </div>
 </section>
-
+<style>
+  .projects { display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .projects { grid-template-columns: 1fr 1fr; } }
+  article { display: flex; flex-direction: column; gap: .65rem; padding: clamp(1.2rem, 3vw, 1.8rem); border-radius: .9rem; background: var(--bg-card); border: 1px solid var(--line); }
+  h3 { font-size: 1.22rem; font-weight: 650; letter-spacing: -.025em; }
+  a:hover { text-decoration: underline; }
+  p { color: var(--text-secondary); max-width: 42ch; }
+  small { margin-top: auto; padding-top: .6rem; font-weight: 600; }
+  small { color: var(--ink); }
+</style>

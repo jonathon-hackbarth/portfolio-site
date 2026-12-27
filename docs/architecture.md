@@ -14,3 +14,16 @@ session bindings or adapter. Wrangler runs the local Pages preview only.
 Keep `public/404.html` so Pages returns a 404 for unknown paths instead of
 serving the homepage as a single-page app. Revisit hosting before adding
 any on-demand routes.
+
+## Résumé-first homepage (#7)
+
+The homepage puts the four downloads before contact links and selected
+projects. The portfolio project describes the current site without linking
+back to the same page. Outcome links point directly to stable achievement IDs.
+The experience disclosure keeps the full history in the static HTML. Both
+current and legacy achievement fragments open it and highlight the same row.
+
+Browser checks cover download and profile order, mobile menu keys, outcome
+targets, legacy fragment reloads, and axe with experience open and closed
+in both themes. Keep the export generators and case-study approval checks
+independent of these presentation choices.

@@ -6,57 +6,10 @@ import { work } from '../../content/career.json';
 ---
 
 <section id="resume" aria-labelledby="resume-heading">
-  <div class="max-w-[var(--container-max)] mx-auto">
-    <div class="flex justify-between items-center" style="align-items: center; margin-bottom: var(--spacing-xl);">
-      <h2 id="resume-heading" class="font-bold text-[var(--text-primary)] tracking-tight" style="font-size: var(--font-size-h2); margin: 0; line-height: 1.1;">Resume</h2>
-      <a
-        href="/resume.pdf"
-        download="Jonathon-Hackbarth-Resume.pdf"
-        class="inline-flex items-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-card)] font-semibold text-sm transition-all rounded-xl shadow-md hover:shadow-lg hover:translate-y-[-2px]"
-        style="padding: 10px 20px;"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-        </svg>
-        Download PDF
-      </a>
-    </div>
-
-    <nav aria-label="Other resume formats" class="flex flex-wrap gap-5 mb-6 text-[var(--accent)] underline">
-      <a download href="/resume.docx">Word</a>
-      <a download href="/resume.md">Markdown</a>
-      <a download href="/resume.json">JSON Resume</a>
-    </nav>
+  <details id="history">
+    <summary id="resume-heading">Full experience and skills</summary>
     <div class="card">
-      {basics && (
-        <div class="pb-8 border-b border-[var(--border-card)] flex flex-col gap-4">
-          <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight">{basics.name}</h1>
-          <p class="text-xl text-[var(--accent)] font-semibold">{basics.label}</p>
-          
-          <div class="resume-contacts flex flex-wrap gap-3 text-sm">
-            <a href={`mailto:${basics.email}`} class="text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors">
-              {basics.email}
-            </a>
-            <span class="text-[var(--text-secondary)]">•</span>
-            <span class="text-[var(--text-secondary)] font-medium">{basics.location?.countryCode || 'US'}</span>
-            <span class="text-[var(--text-secondary)]">•</span>
-            <a href={basics.url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors">
-              {basics.url?.replace('https://', '')}
-            </a>
-            {basics.profiles && basics.profiles.map((profile: any) => (
-              <>
-                <span class="text-[var(--text-secondary)]">•</span>
-                <a href={profile.url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors">
-                  {profile.network}
-                </a>
-              </>
-            ))}
-          </div>
-
-          <p class="text-base leading-relaxed text-[var(--text-primary)]">{basics.summary}</p>
-        </div>
-      )}
-
+      <p>{basics.summary}</p>
       {work && work.length > 0 && (
         <div class="border-b border-[var(--border-card)]">
           <h2 class="text-2xl font-bold pt-8 pb-8 text-[var(--text-primary)] tracking-tight">Experience</h2>
@@ -86,7 +39,7 @@ import { work } from '../../content/career.json';
         <div class="">
           <h2 class="text-2xl pt-8 pb-8 font-bold text-[var(--text-primary)] tracking-tight">Skills</h2>
           <div class="skills-grid">
-            {skills.map((skillGroup: any) => (
+            {skills.map((skillGroup) => (
               <div class="skill-card">
                 <h3 class="skill-title">{skillGroup.name}</h3>
                 <p class="skill-items">{skillGroup.keywords.join(', ')}</p>
@@ -96,29 +49,34 @@ import { work } from '../../content/career.json';
         </div>
       )}
     </div>
-  </div>
+  </details>
 </section>
 
-<style>
-  #resume > div {
-    max-width: 60rem;
-    margin-inline: auto;
+<script>
+  const historyPanel = document.querySelector<HTMLDetailsElement>("#history");
+  function revealExperience() {
+    const target = document.getElementById(location.hash.slice(1));
+    const item = target?.closest(".metric-highlight");
+    document.querySelector(".metric-highlight.active")?.classList.remove("active");
+    if (!historyPanel || !target || !(historyPanel.contains(target) || target.id === "resume")) return;
+    historyPanel.open = true;
+    item?.classList.add("active");
+    (item || target).scrollIntoView({ block: item ? "center" : "start" });
   }
+  window.addEventListener("hashchange", revealExperience);
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", () => {
+      if (link.getAttribute("href") === location.hash) revealExperience();
+    });
+  });
+  revealExperience();
+</script>
+
+<style>
+  summary { cursor: pointer; font-size: 1.1rem; font-weight: 600; color: var(--ink); padding-block: 1rem; }
+  summary:hover { text-decoration: underline; }
+  .card { padding: clamp(1rem, 4vw, 2.5rem); }
   @media (max-width: 640px) {
-    #resume .card {
-      padding: 1.25rem 1rem;
-    }
-    .resume-contacts {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: .6rem 1rem;
-    }
-    .resume-contacts span:not(:nth-of-type(2)) { display: none; }
-    .resume-contacts span:nth-of-type(2) { grid-column: 1 / -1; }
-    .resume-contacts a:nth-of-type(-n+2) {
-      grid-column: 1 / -1;
-      overflow-wrap: anywhere;
-    }
     #resume .experience-card {
       padding: 1.25rem 0;
       border: none;

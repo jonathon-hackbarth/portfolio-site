@@ -1,67 +1,31 @@
 ---
-import {work} from '../../content/career.json';
-const impactHighlights = [
- ['mentoring','Technical Leadership','rocket'],
- ['azure-terraform','Azure Infrastructure','database'],
- ['copilot-readiness','Copilot Readiness','lightning'],
- ['labor-savings','Annual Labor Savings','chart'],
- ['copilot-pilot','Enterprise Copilot Pilot','sparkles'],
- ['sharepoint-scale','SharePoint Migration','database']
-].map(([id,title,icon])=>{
- const job=work.find(j=>j.highlights.some(h=>h.id===id));
- const highlight=job?.highlights.find(h=>h.id===id);
- if(!job||!highlight) throw Error('Missing featured achievement '+id);
- return {title,icon,company:job.name,description:highlight.text};
+import { work } from "../../content/career.json";
+const outcomes = [
+  ["labor-savings", "Power Platform", "Annual labor savings"],
+  ["copilot-readiness", "Microsoft 365 Copilot", "Data readiness and governance"],
+  ["azure-terraform", "Azure and Terraform", "Repeatable deployments"],
+  ["mentoring", "Technical leadership", "Hiring and mentoring"],
+].map(([id, title, label]) => {
+  const item = work.flatMap(job => job.highlights).find(h => h.id === id);
+  if (!item) throw Error("Missing featured achievement " + id);
+  return { id, title, detail: id === "labor-savings" ? item.text : label };
 });
 ---
-
 <section id="impact" aria-labelledby="impact-heading">
-  <h2 id="impact-heading" class="font-bold text-[var(--text-primary)] tracking-tight mb-12" style="font-size: var(--font-size-h2); margin: 0 0 var(--spacing-xl) 0;">Key Impact & Achievements</h2>
-  
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    {impactHighlights.map((highlight, index) => (
-      <article class="card animate-fade-up" style={`animation-delay: ${index * 0.1}s`}>
-          <div class="flex items-start gap-4">
-          <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-[var(--bg-elevated)] text-[var(--accent-impact)] border border-[var(--border-card)]">
-            {highlight.icon === 'sparkles' && (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"/></svg>
-            )}
-            {highlight.icon === 'rocket' && (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-            )}
-            {highlight.icon === 'chart' && (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
-            )}
-            {highlight.icon === 'database' && (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
-            )}
-            {highlight.icon === 'check' && (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-            )}
-            {highlight.icon === 'lightning' && (
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            )}
-          </div>
-          <div class="flex-1 min-w-0 flex flex-col gap-4">
-            <h3 class="text-xl font-semibold text-[var(--text-primary)] tracking-tight">
-              {highlight.title}
-            </h3>
-            <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-              {highlight.description}
-            </p>
-            <span class="inline-block w-fit text-xs font-semibold bg-[var(--bg-elevated)] text-[var(--accent-impact)] rounded-lg border border-[var(--border-card)]" style="padding: 8px 20px;">
-              {highlight.company}
-            </span>
-          </div>
-        </div>
-      </article>
-    ))}
-  </div>
+  <h2 id="impact-heading">Selected outcomes</h2>
+  {outcomes.map(({ id, title, detail }) => (
+    <a class="metric-card" href={`#achievement-${id}`}>
+      <strong>{title}</strong><span>{detail}</span><span aria-hidden="true">↓</span>
+    </a>
+  ))}
 </section>
-
 <style>
-  .icon-svg {
-    width: 24px;
-    height: 24px;
+  .metric-card { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+  span { color: var(--text-secondary); font-size: .95rem; }
+  span:last-child { color: var(--ink); grid-area: 1 / 2 / 3; align-self: center; font-size: 1.2rem; }
+  a:hover strong { text-decoration: underline; }
+  @media (min-width: 740px) {
+    .metric-card { grid-template-columns: 30% 1fr auto; align-items: baseline; }
+    span:last-child { grid-area: auto; }
   }
 </style>
