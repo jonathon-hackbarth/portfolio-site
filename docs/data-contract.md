@@ -20,13 +20,24 @@ Version v1.0.0 is enforced by scripts/schema.ts. Unknown keys fail at every obje
 
 The v1 public input extends JSON Resume. Each work highlight contains a unique
 slug id, text and optionally an immutable legacy anchor. Preserve both identifiers
-during edits and moves. Keep featured IDs referenced by Hero and ImpactHighlights.
+during edits and moves. Keep featured IDs referenced by Work.astro.
 The summary contains one {years} placeholder. Whole years are computed from
 the union of employment months, excluding end months and capping at the current
 UTC month. Set RESUME_AS_OF=YYYY-MM for a reproducible snapshot.
 
 npm run validate:data validates and generates ignored public/resume.json with
-plain string highlights. Run again after editing while the dev server runs.
+plain string highlights and parallel `highlightIds` in source order. Markdown
+includes the same full history with stable evidence links. Skill groups contain
+names and keywords without self-assessed levels.
+
+PDF and Word share `printSkills` and each role’s ordered `print` array. Each
+row names one or more unique same-role highlight IDs in `ids`. Without `text`
+a single source highlight is reused verbatim. A merge must supply reviewed
+`text`. An empty array keeps the role header only. These print fields are
+excluded from the full JSON export. Review changes to each source claim
+against its condensed wording before release.
+
+Run again after editing while the dev server runs.
 Never edit the generated file. Use /resume.json on the portfolio domain for integrations.
 
 ## Architecture case studies

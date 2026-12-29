@@ -20,7 +20,7 @@ export function experience(
 	return Math.floor(covered / 12);
 }
 export function exportResume(data: Career, asOf: string) {
-	const { caseStudies: _studies, ...resume } = data;
+	const { caseStudies: _studies, printSkills: _printSkills, ...resume } = data;
 	return {
 		...resume,
 		basics: {
@@ -30,8 +30,9 @@ export function exportResume(data: Career, asOf: string) {
 				String(experience(data.work, asOf)),
 			),
 		},
-		work: data.work.map((job) => ({
+		work: data.work.map(({ print: _print, ...job }) => ({
 			...job,
+			highlightIds: job.highlights.map(h => h.id),
 			highlights: job.highlights.map((h) => h.text),
 		})),
 	};

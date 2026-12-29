@@ -1,5 +1,6 @@
 ---
-import { basics } from "../../public/resume.json";
+import { basics, work } from "../../public/resume.json";
+const current = work.find(job => !job.endDate);
 const role = "I make complex enterprise technology easier to deploy, govern, and use.";
 const focus = basics.label + " · Microsoft 365 specialist";
 ---
@@ -7,6 +8,7 @@ const focus = basics.label + " · Microsoft 365 specialist";
   <h1 id="name">{basics.name}</h1>
   <p class="role">{role}</p>
   <p class="specialty">{focus}</p>
+  {current && <p class="current">{current.position} · {current.name}</p>}
 
   <nav class="downloads" aria-label="Résumé downloads">
     <a class="pdf" href="/resume.pdf" download="Jonathon-Hackbarth-Resume.pdf">
@@ -34,6 +36,7 @@ const focus = basics.label + " · Microsoft 365 specialist";
   #hero { padding-block: clamp(1.25rem, 4vw, 2.5rem) clamp(2.6rem, 6vw, 5rem); }
   h1 { font: 500 clamp(2rem, 10vw, 4.25rem)/1.1 Georgia, serif; letter-spacing: -.05em; }
   .role { margin-top: .9rem; font-size: clamp(1rem, 4.4vw, 1.35rem); font-weight: 500; text-wrap: balance; }
+  .current { font-size: .9rem; text-wrap: balance; margin-top: .6rem; }
   .specialty { text-wrap: balance; color: var(--text-secondary); margin-top: .1rem; }
   nav, #formats div { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 1.5rem; }
   .downloads { margin-top: 2rem; }

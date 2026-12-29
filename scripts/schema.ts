@@ -59,6 +59,7 @@ export const schema = z
 						url: url.optional(),
 						location: t.optional(),
 						startDate: month,
+						print: z.array(z.object({ ids: list, text: t.optional() }).strict()),
 						endDate: month.optional(),
 						summary: t,
 						highlights: z
@@ -80,8 +81,9 @@ export const schema = z
 					.refine((j) => !j.endDate || j.endDate >= j.startDate),
 			)
 			.min(1),
+		printSkills: z.array(z.object({ name: t, keywords: list }).strict()).min(1),
 		skills: z
-			.array(z.object({ name: t, level: t, keywords: list }).strict())
+			.array(z.object({ name: t, keywords: list }).strict())
 			.min(1),
 		languages: z.array(z.object({ language: t, fluency: t }).strict()),
 		projects: z.array(
@@ -128,6 +130,14 @@ export const schema = z
 					ctx.addIssue({ code: "custom", message: "Duplicate anchor" });
 				ids.add(key);
 			}
+		}
+		for (const [index, job] of data.work.entries()) {
+			const local = new Set(job.highlights.map(h => h.id));
+			const used = job.print.flatMap(row => row.ids);
+			if (used.some(id => !local.has(id)) || used.length !== new Set(used).size ||
+				job.print.some(row => row.ids.length > 1 && !row.text))
+				ctx.addIssue({ code: "custom", path: ["work", index, "print"],
+					message: "Use unique evidence from this role and provide copy for merged bullets" });
 		}
 		const evidence = new Set(
 			data.work.flatMap((job) => job.highlights.map((h) => h.id)),

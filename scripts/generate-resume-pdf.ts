@@ -45,7 +45,7 @@ interface Education {
   institution: string;
 }
 
-import { certificateLink, printSkills, formatDate, formatDateRange } from "./print";
+import { certificateLink, printWork, printSkills, formatDate, formatDateRange } from "./print";
 interface Skill {
   name: string;
   keywords: string[];
@@ -68,7 +68,7 @@ interface ResumeData {
 }
 
 function generateHighlightId(jobIdx: number, highlightIdx: number): string {
-  return "achievement-" + source.work[jobIdx].highlights[highlightIdx].id;
+  return "achievement-" + source.work[jobIdx].print[highlightIdx].ids[0];
 }
 
 async function generateResumePDF(): Promise<void> {
@@ -78,7 +78,8 @@ async function generateResumePDF(): Promise<void> {
     const resumeData: ResumeData = JSON.parse(
       readFileSync(resumePath, "utf-8"),
     );
-    const { basics, work, education, skills, projects } = resumeData;
+    const { basics, education, projects } = resumeData;
+    const work = printWork, skills = printSkills;
 
     // Generate HTML from resume data
     const html = generateResumeHTML(resumeData.certificates, basics, work, education, skills, projects);
@@ -91,6 +92,7 @@ async function generateResumePDF(): Promise<void> {
     await page.evaluate(async () => { await document.fonts.ready; });
 
     await page.pdf({
+      tagged: true,
       path: outputPath,
       format: "A4",
       margin: {
@@ -129,7 +131,7 @@ function generateResumeHTML(
   <style>
     :root { --accent: #085bbe }
     * { margin: 0; padding: 0 }
-    body { font: 9.5pt/1.22 Arial, sans-serif; color: #26384a }
+    body { font: 10.5pt/1.32 Arial, sans-serif; color: #26384a }
     h1 { font-size: 24pt; letter-spacing: -.6pt; color: #10283e }
     .subtitle { font-size: 12pt; font-weight: bold; color: var(--accent) }
     .contact-info { display: flex; gap: 8px; margin: 9px 0 16px }
@@ -139,10 +141,10 @@ function generateResumeHTML(
     .continued { break-before: page; margin-top: 0; font-weight: bold }
     .job { break-inside: avoid; margin-bottom: 12px }
     .job-title { font-size: 11pt; font-weight: bold; color: #10283e }
-    .date { float: right; color: #455a70 }
+    .date { font-weight: normal; color: #455a70 }
     .job-company { color: var(--accent); font-weight: bold; margin-top: 3px }
     ul { padding-left: 18px; margin-top: 8px }
-    li { padding-left: 3px; margin-bottom: 3px }
+    li { padding-left: 3px; margin-bottom: 7px }
     li::marker { color: var(--accent) }
     .skill-category { margin-bottom: 4px }
     .skill-category-title,.skill-keywords { display: inline }
@@ -174,12 +176,12 @@ function generateResumeHTML(
     <section>
       <h2>Selected technical skills</h2>
       <div class="skills-grid">
-        ${skills.filter(skill => skill.keywords.some(keyword => printSkills.has(keyword)))
+        ${skills
           .map(
             (skill) => `
           <div class="skill-category">
             <div class="skill-category-title">${skill.name}</div>
-            <div class="skill-keywords">${skill.keywords.filter(keyword => printSkills.has(keyword)).join(", ")}</div>
+            <div class="skill-keywords">${skill.keywords.join(", ")}</div>
           </div>
         `,
           )
@@ -199,12 +201,11 @@ function generateResumeHTML(
       ${work
         .map(
           (job, jobIdx) => `
-        ${jobIdx === 2 ? '<div class="continued">Earlier experience</div>' : ''}
+        ${jobIdx === 2 ? '<h2 class="continued">Experience (continued)</h2>' : ''}
+        ${jobIdx === 3 ? '<h2>Earlier experience</h2>' : ''}
         <div class="job">
-          <div class="job-title">${job.position}</div>
-          <div class="date">${formatDateRange(job.startDate, job.endDate)}</div>
-          <div class="job-company">${job.name}</div>
-
+          <h3 class="job-title">${job.position}</h3>
+          <p class="job-company">${job.name} <span class="date">· ${formatDateRange(job.startDate, job.endDate)}</span></p>
           ${
             job.highlights && job.highlights.length > 0
               ? `

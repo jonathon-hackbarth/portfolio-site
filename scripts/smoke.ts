@@ -1,3 +1,4 @@
+import { printWork, formatDateRange } from "./print";
 import { launch } from "./browser";
 import { checkLinks, probeLinks } from "./links";
 import { execFileSync } from "node:child_process";
@@ -181,10 +182,17 @@ try {
 		assert(await page.$("#more-work[open] #code-samples"));
 		const cards = await page.$$(".metric-card");
 		assert.deepEqual(await page.$$eval(".metric-card", links => links.map(a => a.getAttribute("href"))),
-			["#achievement-ai-terraform", "#achievement-ao-copilot-pilot", "#achievement-jira-workflow", "#achievement-mentoring"]);
+			["office-addin", "ao-copilot-pilot", "ai-terraform", "mentoring", "jira-workflow",
+				"labor-savings", "ticket-reduction", "sharepoint-scale"].map(id => "#achievement-" + id));
 		assert.deepEqual(await page.$$eval("#impact > .example", links => links.map(link =>
 			document.querySelector(link.getAttribute("href") ?? "")?.closest(".experience-card")?.querySelector(".company-badge")?.textContent)),
-			["Alpha Omega", "Alpha Omega", "New York Life"]);
+			["Alpha Omega", "Alpha Omega", "Alpha Omega"]);
+		const person = await page.$eval('script[type="application/ld+json"]', el => JSON.parse(el.textContent || "{}"));
+		assert.equal(person.jobTitle, work[0].position);
+		assert.equal(person.worksFor.name, work[0].name);
+		assert.equal(await page.$eval(".current", el => el.textContent), work[0].position + " · " + work[0].name);
+		for (const c of data.certificates)
+			assert(await page.$('#history a[href="' + c.url + '"]'));
 		assert.equal((await page.$$("#history .metric-highlight > span[id]")).length, 30);
 		for (const card of cards) {
 			await card.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
@@ -237,20 +245,20 @@ try {
 }
 const pdf = "dist/resume.pdf";
 const normalize = (s: string) => s.replace(/\s/g, "");
-const pages = execFileSync("pdftotext", [pdf, "-"], { encoding: "utf8" }).split(
-	"\f",
-);
-assert.match(pages[1], /^Earlier experience/i);
-for (const [index, job] of data.work.entries()) {
-	assert(
-		normalize(pages[index < 2 ? 0 : 1]).includes(normalize(job.position)),
-		job.position,
-	);
+const extractPages = (args: string[]) =>
+	execFileSync("pdftotext", [...args, pdf, "-"], { encoding: "utf8" }).split("\f");
+const content = normalize(extractPages([]).join(""));
+const sequence = (s: string) => normalize(s).replace(/[·•]/g, "");
+for (const args of [[], ["-raw"], ["-layout"]]) {
+	const pages = extractPages(args);
+	assert.match(pages[1].trim(), /^Experience \(continued\)/i);
+	for (const [index, job] of printWork.entries()) {
+		const expected = [job.position, job.name, formatDateRange(job.startDate, job.endDate), ...job.highlights];
+		assert(sequence(pages[index < 2 ? 0 : 1]).includes(sequence(expected.join(""))),
+			args.join(" ") + " " + job.position);
+	}
 }
-const content = normalize(pages.join(""));
-for (const job of data.work)
-	for (const bullet of job.highlights)
-		assert(content.includes(normalize(bullet)), bullet);
+assert.match(execFileSync("pdfinfo", [pdf], { encoding: "utf8" }), /^Tagged:\s+yes$/m);
 assert.match(
 	execFileSync("pdfinfo", [pdf], { encoding: "utf8" }),
 	/^Pages:\s+2$/m,
@@ -262,15 +270,24 @@ const extract = (entry: string) =>
 		.replaceAll("&apos;", "'")
 		.replaceAll("&quot;", '"');
 const word = extract("word/document.xml");
-assert.equal(word.match(/<w:tab w:val="right"/g)?.length, data.work.length);
-assert.equal(word.match(/<w:numPr>/g)?.length, data.work.flatMap(job => job.highlights).length);
+const wordRows = word.split("</w:p>").map(p => p.replace(/<[^>]+>/g, ""));
+for (const job of printWork) {
+	const start = wordRows.indexOf(job.position);
+	assert(start >= 0);
+	assert.deepEqual(wordRows.slice(start + 1, start + 2 + job.highlights.length),
+		[job.name + " · " + formatDateRange(job.startDate, job.endDate), ...job.highlights]);
+}
+assert.equal(word.match(/<w:numPr>/g)?.length, printWork.flatMap(job => job.highlights).length);
 assert(word.includes('<w:pageBreakBefore/>') || word.includes('<w:pageBreakBefore w:val="true"/>'));
 const relationships = extract("word/_rels/document.xml.rels");
 for (const job of data.work) {
-	for (const text of [job.position, ...job.highlights]) {
-		assert(markdown.includes(text), text);
+	assert(markdown.includes(job.position));
+	for (const [i, text] of job.highlights.entries()) assert(markdown.includes(text + " [Evidence](" +
+		new URL("#achievement-" + job.highlightIds[i], data.basics.url).href + ")"), text);
+}
+for (const job of printWork) {
+	for (const text of [job.position, job.name, formatDateRange(job.startDate, job.endDate), ...job.highlights])
 		assert(word.includes(text), text);
-	}
 }
 for (const cert of data.certificates) {
 	const label = cert.name + " — " + cert.issuer + ", " + cert.date.slice(0, 4);

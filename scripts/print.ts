@@ -1,32 +1,14 @@
-// The full inventory stays in JSON and on the website.
-export const printSkills = new Set([
-	"Azure",
-	"Microsoft 365",
-	"Power Platform",
-	"SharePoint",
-	"Microsoft Purview",
-	"Graph API",
-	"Power Apps",
-	"Power Automate",
-	"Azure Automation",
-	"Terraform",
-	"Office JavaScript API",
-	"Azure OpenAI",
-	"GitHub Copilot",
-	"Large Language Models",
-	"Agentic AI Workflows",
-	"Power BI",
-	"SQL",
-	"DAX",
-	"ETL Pipelines",
-	"Governance Automation",
-	"Python",
-	"PowerShell",
-	"TypeScript",
-	"JavaScript",
-	"C#",
-	"PowerFx",
-]);
+import source from "../content/career.json";
+
+export const printSkills = source.printSkills;
+export const printWork = source.work.map(({ print, highlights, ...role }) => ({
+	...role,
+	highlights: print.map(row => {
+		const item = highlights.find(h => h.id === row.ids[0]);
+		if (!item) throw new Error("Missing print source " + row.ids[0]);
+		return "text" in row && row.text ? row.text : item.text;
+	}),
+}));
 
 /**
  * Converts a date string in YYYY-MM format to 'Mon YYYY' format
