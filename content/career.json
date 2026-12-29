@@ -73,7 +73,7 @@
         {
           "id": "office-addin",
           "legacy": "job-0-highlight-0",
-          "text": "Architected an Outlook/SharePoint Add-In to streamline document processing for legal professionals; translated the proof of concept into a working development deployment and established the foundation for continued team delivery."
+          "text": "Architected an Outlook/SharePoint add-in for legal workflows, using AI to prototype independently in under two months and deliver the first release in one quarter with a three-developer team."
         },
         {
           "id": "azure-terraform",
@@ -510,7 +510,7 @@
   "meta": {
     "canonical": "https://jonathonhackbarth.com/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-27T00:00:00",
+    "lastModified": "2026-12-29T00:00:00",
     "highlightIdScheme": "stable",
     "highlightIdNote": "Stable portfolio links use #achievement-{id}."
   }
