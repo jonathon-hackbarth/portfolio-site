@@ -4,7 +4,7 @@ const initials = basics.name.split(" ").map(part => part[0]).join("");
 ---
 
 <a
-  href="#main-content"
+  href={Astro.url.pathname === "/" ? "#main-content" : Astro.url.pathname + "#main-content"}
   class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[110] focus:bg-[var(--bg-elevated)] focus:text-[var(--accent)] focus:px-3 focus:py-2 focus:rounded-lg focus:border focus:border-[var(--accent)]"
 >
   Skip to content

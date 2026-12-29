@@ -94,12 +94,9 @@ try {
 		await page.keyboard.press("Space");
 		await page.keyboard.press("Tab");
 		assert(await page.$('#formats a[href="/resume.docx"]:focus'));
-		await page.focus("#more-work > summary");
+		await page.focus("#impact > .example");
 		await page.keyboard.press("Enter");
-		await page.keyboard.press("Tab");
-		assert(await page.$('#more-work a[href="#achievement-mentoring"]:focus'));
-		await page.keyboard.press("Enter");
-		await page.waitForSelector("#history[open] #achievement-mentoring:focus", { timeout: 3000 });
+		await page.waitForSelector("#history[open] #achievement-office-addin:focus", { timeout: 3000 });
 		await page.goto("https://portfolio.test/");
 		await page.reload();
 		for (const dark of [true, false]) {
@@ -172,18 +169,13 @@ try {
 		assert.deepEqual(order.slice(0, 4), ["/resume.pdf", "/resume.docx", "/resume.md", "/resume.json"]);
 		assert.equal(order[4], "mailto:" + data.basics.email);
 		assert.deepEqual(order.slice(5, 5 + data.basics.profiles.length), data.basics.profiles.map(p => p.url));
-		assert.deepEqual(order.slice(5 + data.basics.profiles.length), data.projects
-			.filter(project => new URL(project.url).href !== new URL(data.basics.url).href)
-			.map(project => project.url));
+		assert.deepEqual(order.slice(5 + data.basics.profiles.length), ["/case-studies/career-operations-agent/"]);
 		assert.equal((await page.$$("#hero a[download]")).length, 4);
 		assert.equal((await page.$$("details[open]")).length, 0);
-		assert.equal((await page.$$("#impact > .metric-card")).length, 3);
-		await page.click("#more-work > summary");
-		assert(await page.$("#more-work[open] #code-samples"));
-		const cards = await page.$$(".metric-card");
-		assert.deepEqual(await page.$$eval(".metric-card", links => links.map(a => a.getAttribute("href"))),
-			["office-addin", "ao-copilot-pilot", "ai-terraform", "mentoring", "jira-workflow",
-				"labor-savings", "ticket-reduction", "sharepoint-scale"].map(id => "#achievement-" + id));
+		assert.deepEqual(await page.$$eval("details", panels => panels.map(el => el.id)), ["formats", "history"]);
+		const rows = await page.$$("#impact > .example");
+		assert.deepEqual(await page.$$eval("#impact > .example", links => links.map(a => a.getAttribute("href"))),
+			["office-addin", "ao-copilot-pilot", "ai-terraform"].map(id => "#achievement-" + id));
 		assert.deepEqual(await page.$$eval("#impact > .example", links => links.map(link =>
 			document.querySelector(link.getAttribute("href") ?? "")?.closest(".experience-card")?.querySelector(".company-badge")?.textContent)),
 			["Alpha Omega", "Alpha Omega", "Alpha Omega"]);
@@ -194,10 +186,10 @@ try {
 		for (const c of data.certificates)
 			assert(await page.$('#history a[href="' + c.url + '"]'));
 		assert.equal((await page.$$("#history .metric-highlight > span[id]")).length, 30);
-		for (const card of cards) {
-			await card.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
-			await card.click();
-			const href = await card.evaluate(el => el.getAttribute("href"));
+		for (const row of rows) {
+			await row.evaluate(el => el.scrollIntoView({ behavior: "instant", block: "center" }));
+			await row.click();
+			const href = await row.evaluate(el => el.getAttribute("href"));
 			await page.waitForSelector(`#history[open] ${href}.metric-highlight.active`, { timeout: 3000 });
 			await page.waitForFunction(() => {
 				const rect = document.querySelector(".metric-highlight.active")?.getBoundingClientRect();
@@ -220,12 +212,12 @@ try {
 		await page.setJavaScriptEnabled(false);
 		await page.goto("https://portfolio.test/");
 		await page.reload();
-		for (const id of ["formats", "more-work", "history"]) {
+		for (const id of ["formats", "history"]) {
 			await page.focus(`#${id} > summary`);
 			await page.keyboard.press("Enter");
 			assert(await page.$(`#${id}[open]`));
 		}
-		for (const selector of ["#formats a", "#code-samples article", "#history .experience-card"]) {
+		for (const selector of ["#formats a", "#personal-project a", "#history .experience-card"]) {
 			assert(await page.$$eval(selector, elements =>
 				elements.length > 0 && elements.every(el => el.getClientRects().length > 0)));
 		}
@@ -237,7 +229,11 @@ try {
 		// navigating to the fragment, and the preceding test already opened it.
 		await page.goto("about:blank");
 		await page.goto("https://portfolio.test/#code-samples");
-		await page.waitForSelector("#more-work[open] #code-samples", { visible: true, timeout: 3000 });
+		await page.waitForSelector("#code-samples #personal-project", { visible: true, timeout: 3000 });
+		await page.setJavaScriptEnabled(true);
+		await page.goto("about:blank");
+		await page.goto("https://portfolio.test/#more-work");
+		await page.waitForSelector("#history[open] #more-work", { visible: true, timeout: 3000 });
 		await page.close();
 	}
 } finally {

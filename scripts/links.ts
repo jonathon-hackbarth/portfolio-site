@@ -13,7 +13,7 @@ export function checkLinks(hrefs: string[], ids: string[], site: string) {
 		} else if (url.pathname === "/" || url.pathname === "/index.html") {
 			if (url.hash && !ids.includes(decodeURIComponent(url.hash.slice(1))))
 				throw new Error(`Missing target: ${href}`);
-		} else if (!statSync(`dist${url.pathname}`, { throwIfNoEntry: false })?.isFile()) {
+		} else if (!statSync(`dist${url.pathname}${url.pathname.endsWith("/") ? "index.html" : ""}`, { throwIfNoEntry: false })?.isFile()) {
 			throw new Error(`Missing file: ${href}`);
 		}
 	}

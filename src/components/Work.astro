@@ -1,76 +1,41 @@
 ---
-import { formatDateRange } from "../utils/dateFormatter";
-import LinkArrow from "./LinkArrow.astro";
-import { basics, projects } from "../../public/resume.json";
-import { work } from "../../content/career.json";
-
-function evidence(id: string) {
-  const role = work.find(job => job.highlights.some(h => h.id === id));
-  const item = role?.highlights.find(h => h.id === id);
-  if (!role || !item) throw Error("Missing featured achievement " + id);
-  return { dates: formatDateRange(role.startDate, role.endDate), text: item.text, employer: role.name, href: "#achievement-" + item.id };
-}
+import { project } from "../projects/career-operations";
 
 const examples = [
-  ["office-addin", "AI-assisted software delivery", "Independently prototyped an Outlook/SharePoint add-in in under two months using AI. Delivered the first release in one quarter with a three-developer team."],
-  ["ao-copilot-pilot", "Governed AI adoption", "Designed and launched a scoped Microsoft 365 Copilot pilot, bringing data protection, access controls, governance and user training together."],
-  ["ai-terraform", "Engineering enablement", "Enabled non-specialists to develop and iterate on Terraform using AI-assisted, sanitized workspaces while retaining expert review and final sign-off."],
-].map(([id, capability, title]) => ({ ...evidence(id), capability, title }));
-const supporting = [
-  ["mentoring", "Technical leadership", "Technical hiring evaluation and mentoring"],
-  ["jira-workflow", "Team workflows"],
-  ["labor-savings", "Automation"],
-  ["ticket-reduction", "Support operations"],
-  ["sharepoint-scale", "Migration"],
-].map(([id, capability, label]) => ({ ...evidence(id), capability, label }));
+  ["office-addin", "AI-assisted delivery:", "Solo prototype in under two months; first release in one quarter with a three-developer team."],
+  ["ao-copilot-pilot", "Governed AI adoption:", "Designed and launched a scoped Microsoft 365 Copilot pilot with security and governance controls."],
+  ["ai-terraform", "Engineering enablement:", "Enabled non-specialists to iterate on Terraform with expert review and sign-off."],
+];
 ---
 <section id="impact" aria-labelledby="impact-heading">
   <h2 id="impact-heading" class="sr-only">How I put technology to work</h2>
-  {examples.map(({ capability, title, href }) => (
-    <a class="example metric-card" href={href}>
-      <strong>{capability}</strong>
-      <span>{title} <span aria-hidden="true">↓</span></span>
+  {examples.map(([id, label, proof]) => (
+    <a class="example" href={`#achievement-${id}`}>
+      <strong>{label}</strong> {proof} <span aria-hidden="true">↓</span>
     </a>
   ))}
+</section>
 
-  <details id="more-work">
-    <summary>Leadership and projects</summary>
-    {supporting.map(({ capability, employer, dates, label, text, href }) => (
-      <a class="example metric-card" href={href}>
-        <strong>{capability} at {employer}</strong>
-        <small>{dates}</small>
-        <span>{label ?? text} <span aria-hidden="true">↓</span></span>
-      </a>
-    ))}
-    <div id="code-samples">
-      <h3 id="projects-title" class="sr-only">Web applications and sites</h3>
-      {projects.map(project => {
-        const here = new URL(project.url).href === new URL(basics.url).href;
-        return (
-          <article>
-            <h3>{here ? project.name : <a href={project.url}>{project.name} <LinkArrow /></a>}</h3>
-            <p>{project.description}</p>
-            <small>{project.keywords.slice(0, 3).join(" · ")}</small>
-          </article>
-        );
-      })}
-    </div>
-  </details>
+<section id="code-samples" aria-labelledby="projects-title">
+  <h2 id="projects-title">What I’m building now</h2>
+  <article id="personal-project">
+    <h3><a href={project.path}>{project.name} <span aria-hidden="true">→</span></a></h3>
+    <p>{project.teaser}</p>
+    <small>{project.status}</small>
+  </article>
 </section>
 
 <style>
-  #impact { border-top: 1px solid var(--line); }
-  .metric-card { display: block; text-wrap: balance; }
-  .example small { display: block; margin-bottom: .25rem; }
-  .example { padding-block: 1.1rem; }
-  .example:first-of-type { margin-top: 1rem; }
-  .example strong { display: block; font-size: 1.08rem; letter-spacing: -.015em; margin-bottom: .15rem; }
-  .metric-card > span:last-child, p, small { color: var(--text-secondary); text-wrap: pretty; }
-  [aria-hidden] { color: var(--ink); white-space: nowrap; }
-  .metric-card:hover strong, article a:hover { text-decoration: underline; text-underline-offset: .2em; }
-  details { margin-top: 1.7rem; }
-  article { margin-block: 1.75rem; }
-  article h3 { font-size: 1.1rem; font-weight: 600; }
-  p { margin-block: .25rem .5rem; }
-  #code-samples { scroll-margin-top: 2rem; }
+  #impact, #code-samples { border-top: 1px solid var(--line); }
+  #impact { padding-block: 1.1rem; }
+  .example { display: block; padding-block: .62rem; font-size: .97rem; line-height: 1.55; }
+  .example, p, small { color: var(--text-secondary); text-wrap: pretty; }
+  strong { font-weight: 600; color: var(--text-primary); }
+  span, h3 a { color: var(--ink); }
+  .example:hover strong, h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  #code-samples { padding-block: 1.8rem; scroll-margin-top: 2rem; }
+  #projects-title { font: 500 1.55rem/1.25 Georgia, serif; letter-spacing: -.025em; }
+  h3 { margin-top: .65rem; font-weight: 600; font-size: 1.08rem; }
+  p { margin-block: .25rem .45rem; }
+  @media print { #code-samples { display: none; } }
 </style>
