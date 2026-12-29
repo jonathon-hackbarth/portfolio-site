@@ -7,7 +7,7 @@
     "email": "me@jonathonhackbarth.com",
     "phone": "",
     "url": "https://jonathonhackbarth.com",
-    "summary": "Solutions architect and technical lead with {years}+ years in technology services, engineering and leadership. Specializes in Microsoft 365, Azure and Power Platform, combining enterprise modernization with AI-assisted engineering, automation and governance. Earlier enterprise work delivered $15M in annual labor savings and a 90% reduction in support tickets.",
+    "summary": "Enterprise solutions architect and hands-on technical lead focused on secure AI adoption, cloud modernization and AI-assisted delivery. Combines Microsoft 365 and Azure expertise with application architecture, governance and repeatable engineering workflows. Brings {years}+ years across technology services, engineering and leadership, including enterprise automation work that delivered $15M in annual labor savings.",
     "location": {
       "address": "",
       "postalCode": "",
@@ -37,15 +37,32 @@
       "highlights": [
         {
           "id": "messaging-modernization",
-          "text": "Support enterprise messaging modernization, document architecture and troubleshoot Exchange."
+          "text": "Support enterprise messaging modernization through architecture documentation and Exchange troubleshooting."
         },
         {
           "id": "distribution-list-design",
-          "text": "Designing automated distribution list workflows."
+          "text": "Design automated distribution-list workflows."
         },
         {
           "id": "jira-workflow",
-          "text": "Designed a repeatable AI-assisted Jira workflow using existing automation and trained peers on its use. Peer feedback indicated reduced manual effort and improved traceability."
+          "text": "Developed and taught an AI-assisted workflow using existing Jira automation. Peers reported less manual effort and improved traceability."
+        }
+      ],
+      "print": [
+        {
+          "ids": [
+            "messaging-modernization"
+          ]
+        },
+        {
+          "ids": [
+            "distribution-list-design"
+          ]
+        },
+        {
+          "ids": [
+            "jira-workflow"
+          ]
         }
       ]
     },
@@ -56,7 +73,7 @@
       "position": "Senior Microsoft Power Platform, SharePoint & Applications Developer III",
       "url": "https://www.alphaomega.com",
       "startDate": "2025-08",
-      "summary": "Technical lead for Azure application delivery and Microsoft 365 Copilot readiness. Provided architectural direction and technical leadership across two five-person teams, contributing to resource planning, work estimation, and delivery scheduling while remaining hands-on. Advanced Office Add-In development toward production and led M365 Copilot readiness through predeployment security assessment.",
+      "summary": "Technical lead for Azure application delivery and controlled AI adoption. Provided architectural direction across two five-person teams, delivered the first release of an Outlook/SharePoint add-in with a three-developer team, and led a scoped Microsoft 365 Copilot pilot through launch.",
       "highlights": [
         {
           "id": "ai-terraform",
@@ -101,7 +118,43 @@
           "text": "Guided Azure environment hardening and partnered with security personnel on NIST-aligned controls, assessment documentation, and government change-review processes."
         }
       ],
-      "endDate": "2026-11"
+      "endDate": "2026-11",
+      "print": [
+        {
+          "ids": [
+            "office-addin"
+          ]
+        },
+        {
+          "ids": [
+            "ao-copilot-pilot"
+          ],
+          "text": "Designed and launched a scoped Microsoft 365 Copilot pilot with data protection, access controls, administrative guardrails, governance review and user training."
+        },
+        {
+          "ids": [
+            "ai-terraform"
+          ],
+          "text": "Enabled non-specialists to iterate on Terraform code in constrained, sanitized AI-assisted workspaces while retaining infrastructure specialists’ review and final sign-off."
+        },
+        {
+          "ids": [
+            "azure-terraform"
+          ],
+          "text": "Designed Terraform infrastructure and CI/CD pipelines for repeatable Azure application deployments across development, QA and production, using web application firewalls, App Service, Key Vault and private endpoints."
+        },
+        {
+          "ids": [
+            "mentoring"
+          ],
+          "text": "Led technical hiring evaluation and mentoring across 10 team members. Guided implementation, troubleshooting and cross-team coordination."
+        },
+        {
+          "ids": [
+            "delivery-leadership"
+          ]
+        }
+      ]
     },
     {
       "name": "Best Buy",
@@ -163,6 +216,41 @@
           "legacy": "job-1-highlight-9",
           "text": "Managed and mentored a team of engineers while maintaining CoE operations and platform administration, delivering enterprise-leading CSAT outcomes"
         }
+      ],
+      "print": [
+        {
+          "ids": [
+            "copilot-pilot"
+          ]
+        },
+        {
+          "ids": [
+            "copilot-integration",
+            "agent-lifecycle"
+          ],
+          "text": "Integrated Copilot Studio with SharePoint, ServiceNow and custom connectors. Managed agent permissions, publishing approvals and application lifecycle across environments."
+        },
+        {
+          "ids": [
+            "engineering-capacity"
+          ]
+        },
+        {
+          "ids": [
+            "connector-governance"
+          ]
+        },
+        {
+          "ids": [
+            "app-governance"
+          ]
+        },
+        {
+          "ids": [
+            "coaching"
+          ],
+          "text": "Managed and mentored engineers while maintaining Center of Excellence operations and platform administration."
+        }
       ]
     },
     {
@@ -194,6 +282,23 @@
           "id": "automation-volume",
           "legacy": "job-2-highlight-3",
           "text": "Created 50+ Power Apps, Power Automate flows, Azure Automations, and other solutions"
+        }
+      ],
+      "print": [
+        {
+          "ids": [
+            "labor-savings"
+          ]
+        },
+        {
+          "ids": [
+            "ticket-reduction"
+          ]
+        },
+        {
+          "ids": [
+            "automation-volume"
+          ]
         }
       ]
     },
@@ -227,6 +332,19 @@
           "legacy": "job-3-highlight-3",
           "text": "Developed Power BI dashboards, improving analytics and reporting efficiency by 40%"
         }
+      ],
+      "print": [
+        {
+          "ids": [
+            "sharepoint-scale"
+          ]
+        },
+        {
+          "ids": [
+            "workflow-modernization"
+          ],
+          "text": "Modernized InfoPath workflows with Power Automate, Power Apps and custom connectors."
+        }
       ]
     },
     {
@@ -259,6 +377,18 @@
           "legacy": "job-4-highlight-3",
           "text": "Implemented scalable frameworks for issue resolution and operational efficiency"
         }
+      ],
+      "print": [
+        {
+          "ids": [
+            "productivity"
+          ]
+        },
+        {
+          "ids": [
+            "vba"
+          ]
+        }
       ]
     },
     {
@@ -281,7 +411,8 @@
           "legacy": "job-5-highlight-1",
           "text": "Designed and implemented tailored technical solutions for clients"
         }
-      ]
+      ],
+      "print": []
     }
   ],
   "volunteer": [],
@@ -299,7 +430,6 @@
   "skills": [
     {
       "name": "Cloud & Services",
-      "level": "Master",
       "keywords": [
         "Azure",
         "Microsoft 365",
@@ -328,7 +458,6 @@
     },
     {
       "name": "Development & Automation",
-      "level": "Master",
       "keywords": [
         "Power Apps",
         "Power Automate",
@@ -342,7 +471,6 @@
     },
     {
       "name": "AI & Generative AI",
-      "level": "Master",
       "keywords": [
         "Large Language Models",
         "OpenAI",
@@ -357,7 +485,6 @@
     },
     {
       "name": "Data & Analytics",
-      "level": "Advanced",
       "keywords": [
         "Power BI",
         "SQL",
@@ -369,7 +496,6 @@
     },
     {
       "name": "Programming Languages",
-      "level": "Advanced",
       "keywords": [
         "Python",
         "PowerShell",
@@ -381,7 +507,6 @@
     },
     {
       "name": "Web Technologies",
-      "level": "Advanced",
       "keywords": [
         "React",
         "Next.js",
@@ -397,7 +522,6 @@
     },
     {
       "name": "Methodologies & Tools",
-      "level": "Advanced",
       "keywords": [
         "Agile",
         "Jira",
@@ -417,7 +541,6 @@
     },
     {
       "name": "Consulting & Professional Services",
-      "level": "Master",
       "keywords": [
         "Government Contracts",
         "Financial Services",
@@ -428,7 +551,6 @@
     },
     {
       "name": "Soft Skills",
-      "level": "Master",
       "keywords": [
         "Leadership",
         "Collaboration",
@@ -454,20 +576,16 @@
   "projects": [
     {
       "name": "Personal Portfolio Site",
-      "description": "Modern static portfolio site showcasing technical work and projects",
+      "description": "An Astro portfolio that generates a website and four résumé formats from one source.",
       "highlights": [
-        "Built with Astro static site generator for optimal performance",
-        "GitHub API integration to dynamically display repositories and projects",
-        "Automated CI/CD pipeline using GitHub Actions for continuous deployment",
-        "Deployed to Cloudflare for global CDN distribution and edge computing",
-        "Clean, performant architecture demonstrating modern web development practices"
+        "Builds static pages and résumé downloads from structured career data.",
+        "Checks links, keyboard navigation and accessibility with GitHub Actions.",
+        "Publishes the static build through Cloudflare Pages."
       ],
       "keywords": [
         "Astro",
-        "GitHub API",
         "GitHub Actions",
-        "Cloudflare",
-        "CI/CD",
+        "Cloudflare Pages",
         "Static Site Generation"
       ],
       "startDate": "2024",
@@ -481,11 +599,10 @@
     },
     {
       "name": "quikconvert.app",
-      "description": "Fast, accessible web application for converting cooking and kitchen measurements instantly",
+      "description": "A web application for converting cooking and kitchen measurements.",
       "highlights": [
-        "Built with Next.js 15 and React 19 for optimal performance with server-side rendering and ~102KB production build",
-        "Fully accessible with ARIA support, keyboard navigation, and dark mode with automatic theme detection",
-        "SEO-optimized with structured data markup and responsive design for mobile, tablet, and desktop"
+        "Built with Next.js and React.",
+        "Supports keyboard navigation, dark mode and responsive layouts."
       ],
       "keywords": [
         "Next.js",
@@ -513,5 +630,50 @@
     "lastModified": "2026-12-29T00:00:00",
     "highlightIdScheme": "stable",
     "highlightIdNote": "Stable portfolio links use #achievement-{id}."
-  }
+  },
+  "printSkills": [
+    {
+      "name": "Enterprise AI",
+      "keywords": [
+        "Microsoft 365 Copilot",
+        "Copilot Studio",
+        "GitHub Copilot",
+        "AI-assisted engineering"
+      ]
+    },
+    {
+      "name": "Cloud and delivery",
+      "keywords": [
+        "Azure",
+        "Terraform (infrastructure as code)",
+        "CI/CD",
+        "Azure App Service",
+        "Key Vault",
+        "private endpoints"
+      ]
+    },
+    {
+      "name": "Security and governance",
+      "keywords": [
+        "Microsoft Purview",
+        "DLP",
+        "access controls",
+        "ALM",
+        "NIST-aligned controls"
+      ]
+    },
+    {
+      "name": "Engineering and integration",
+      "keywords": [
+        "Microsoft Graph API",
+        "Power Platform",
+        "Exchange",
+        "SharePoint",
+        "PowerShell",
+        "JavaScript/TypeScript",
+        "React",
+        "REST APIs"
+      ]
+    }
+  ]
 }

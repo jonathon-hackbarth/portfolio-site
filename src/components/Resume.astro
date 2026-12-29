@@ -1,7 +1,7 @@
 ---
 import { formatDateRange } from '../utils/dateFormatter';
 
-import { basics, skills } from '../../public/resume.json';
+import { basics, skills, certificates } from '../../public/resume.json';
 import { work } from '../../content/career.json';
 ---
 
@@ -34,6 +34,11 @@ import { work } from '../../content/career.json';
           </div>
         </div>
       )}
+
+      {certificates.length > 0 && <section>
+        <h2 class="text-2xl pt-8 pb-4 font-bold">Certifications</h2>
+        {certificates.map(c => <a class="underline" href={c.url}>{c.name} — {c.issuer}, {c.date.slice(0, 4)}</a>)}
+      </section>}
 
       {skills && skills.length > 0 && (
         <div class="">

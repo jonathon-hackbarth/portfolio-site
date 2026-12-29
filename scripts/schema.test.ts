@@ -51,3 +51,29 @@ test("reordering retains legacy anchors and exports plain strings", () => {
 	source.work.push(source.work[0]);
 	assert(!schema.safeParse(source).success);
 });
+
+test("print selection stays within its role, without duplicates or implicit merges", () => {
+	const role = data.work[0];
+	const [a,b] = role.highlights;
+	for (const print of [
+		[{ ids: [data.work[1].highlights[0].id] }],
+		[{ ids: ["missing"] }],
+		[{ ids: [a.id] }, { ids: [a.id] }],
+		[{ ids: [a.id, b.id] }],
+	]) {
+		assert.equal(schema.safeParse({ ...data, work: [{ ...role, print }, ...data.work.slice(1)] }).success, false);
+	}
+});
+
+test("full export preserves every id and text independently of print curation", () => {
+	const full = exportResume(schema.parse(data), "2026-12");
+	assert(!("printSkills" in full));
+	assert.deepEqual(data.work.map(j => j.print.length), [3,6,6,3,2,2,0]);
+	assert.equal(full.work.flatMap(j => j.highlightIds).length, 36);
+	full.work.forEach((job, i) => {
+		assert(!("print" in job));
+		assert.deepEqual(job.highlightIds, data.work[i].highlights.map(h => h.id));
+		assert.deepEqual(job.highlights, data.work[i].highlights.map(h => h.text));
+	});
+	assert.deepEqual(data.work[1].print[0], { ids: ["office-addin"] });
+});

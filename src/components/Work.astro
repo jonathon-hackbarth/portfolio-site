@@ -1,4 +1,5 @@
 ---
+import { formatDateRange } from "../utils/dateFormatter";
 import LinkArrow from "./LinkArrow.astro";
 import { basics, projects } from "../../public/resume.json";
 import { work } from "../../content/career.json";
@@ -7,15 +8,21 @@ function evidence(id: string) {
   const role = work.find(job => job.highlights.some(h => h.id === id));
   const item = role?.highlights.find(h => h.id === id);
   if (!role || !item) throw Error("Missing featured achievement " + id);
-  return { employer: role.name, href: "#achievement-" + item.id };
+  return { dates: formatDateRange(role.startDate, role.endDate), text: item.text, employer: role.name, href: "#achievement-" + item.id };
 }
 
 const examples = [
-  ["ai-terraform", "AI-assisted engineering", "Introduced Terraform workflows that helped non-specialists contribute, while preserving expert review and sign-off."],
-  ["ao-copilot-pilot", "Controlled AI adoption", "Designed and launched a scoped Copilot pilot, bringing security, governance, training and technical implementation together."],
-  ["jira-workflow", "Repeatable team workflows", "Developed and taught an AI-assisted workflow using existing Jira automation. Peers reported less manual effort and better traceability."],
+  ["office-addin", "AI-assisted software delivery", "Independently prototyped an Outlook/SharePoint add-in in under two months using AI. Delivered the first release in one quarter with a three-developer team."],
+  ["ao-copilot-pilot", "Governed AI adoption", "Designed and launched a scoped Microsoft 365 Copilot pilot, bringing data protection, access controls, governance and user training together."],
+  ["ai-terraform", "Engineering enablement", "Enabled non-specialists to develop and iterate on Terraform using AI-assisted, sanitized workspaces while retaining expert review and final sign-off."],
 ].map(([id, capability, title]) => ({ ...evidence(id), capability, title }));
-const leadership = evidence("mentoring");
+const supporting = [
+  ["mentoring", "Technical leadership", "Technical hiring evaluation and mentoring"],
+  ["jira-workflow", "Team workflows"],
+  ["labor-savings", "Automation"],
+  ["ticket-reduction", "Support operations"],
+  ["sharepoint-scale", "Migration"],
+].map(([id, capability, label]) => ({ ...evidence(id), capability, label }));
 ---
 <section id="impact" aria-labelledby="impact-heading">
   <h2 id="impact-heading" class="sr-only">How I put technology to work</h2>
@@ -27,11 +34,14 @@ const leadership = evidence("mentoring");
   ))}
 
   <details id="more-work">
-    <summary>More work and projects</summary>
-    <a class="example metric-card" href={leadership.href}>
-      <strong>Technical leadership at {leadership.employer}</strong>
-      <span>Technical hiring evaluation and mentoring <span aria-hidden="true">↓</span></span>
-    </a>
+    <summary>Leadership and projects</summary>
+    {supporting.map(({ capability, employer, dates, label, text, href }) => (
+      <a class="example metric-card" href={href}>
+        <strong>{capability} at {employer}</strong>
+        <small>{dates}</small>
+        <span>{label ?? text} <span aria-hidden="true">↓</span></span>
+      </a>
+    ))}
     <div id="code-samples">
       <h3 id="projects-title" class="sr-only">Web applications and sites</h3>
       {projects.map(project => {
@@ -40,7 +50,7 @@ const leadership = evidence("mentoring");
           <article>
             <h3>{here ? project.name : <a href={project.url}>{project.name} <LinkArrow /></a>}</h3>
             <p>{project.description}</p>
-            <small>{project.keywords.filter(k => k !== "GitHub API").slice(0, 3).join(" · ")}</small>
+            <small>{project.keywords.slice(0, 3).join(" · ")}</small>
           </article>
         );
       })}
@@ -51,6 +61,7 @@ const leadership = evidence("mentoring");
 <style>
   #impact { border-top: 1px solid var(--line); }
   .metric-card { display: block; text-wrap: balance; }
+  .example small { display: block; margin-bottom: .25rem; }
   .example { padding-block: 1.1rem; }
   .example:first-of-type { margin-top: 1rem; }
   .example strong { display: block; font-size: 1.08rem; letter-spacing: -.015em; margin-bottom: .15rem; }

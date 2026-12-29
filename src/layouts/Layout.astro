@@ -11,6 +11,7 @@ const {
   description = resumeData.basics.summary,
 } = Astro.props;
 
+const current = resumeData.work.find(job => !job.endDate);
 const siteUrl = resumeData.basics.url;
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const ogImage = resumeData.basics.image;
@@ -22,7 +23,8 @@ const personJsonLd = {
   url: siteUrl,
   image: ogImage,
   sameAs: resumeData.basics.profiles.map(p=>p.url),
-  jobTitle: resumeData.basics.label,
+  jobTitle: current?.position,
+  worksFor: current ? { "@type": "Organization", name: current.name } : undefined,
   description,
 };
 ---
