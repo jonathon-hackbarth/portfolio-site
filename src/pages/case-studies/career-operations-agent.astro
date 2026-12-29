@@ -1,0 +1,68 @@
+---
+import "../../styles/global.css";
+import Layout from "../../layouts/Layout.astro";
+import NavBar from "../../components/NavBar.astro";
+import { project } from "../../projects/career-operations";
+---
+<Layout title={project.title} description={project.teaser}>
+  <header><NavBar /></header>
+  <main id="main-content" tabindex="-1">
+    <article>
+      <h1>{project.title}</h1>
+      {project.introduction.map(text => <p>{text}</p>)}
+
+      <h2>From conversation to verified release</h2>
+      <ul>{project.release.map(text => <li>{text}</li>)}</ul>
+      <p><a href={project.evidence}>View the actual release and validation evidence on GitHub</a>.</p>
+
+      <h2 id="workflow">Workflow</h2>
+      <figure aria-labelledby="workflow">
+        <ol role="list">
+          {project.steps.map((step, index) => (
+            <li id={`step-${index + 1}`} tabindex="-1">
+              <span aria-hidden="true">{index + 1}</span>
+              <div>
+                {index === 2 || index === 5 ? <strong>{step}</strong> : step}
+                {index === 4 && (
+                  <a href={project.path + "#step-2"} aria-label={`Checks fail ↩ 2 — ${project.steps[1]}`}>
+                    Checks fail <span aria-hidden="true">↩ 2</span>
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <figcaption>Failures return to review rather than proceeding to publication.</figcaption>
+      </figure>
+
+      <h2>Testing and measurement</h2>
+      <p>{project.testing}</p>
+      <p>Over the next 30 days, the pilot will measure:</p>
+      <ul>{project.measures.map(([label, text]) => <li><strong>{label}</strong> {text}</li>)}</ul>
+      <p>{project.limits}</p>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  article { padding-block: var(--spacing-section) 5rem; text-wrap: pretty; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.13; letter-spacing: -.035em; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 8vw, 3.35rem); margin-bottom: 1.6rem; }
+  h2 { font-size: clamp(1.6rem, 5vw, 2rem); margin-block: 2.6rem 1.2rem; }
+  p, ul { margin-top: 1rem; }
+  ul { padding-left: 1.25rem; list-style: disc; }
+  ul li { padding-left: .25rem; margin-block: .6rem; }
+  li::marker, a, ol strong { color: var(--ink); }
+  a { text-decoration: underline; text-underline-offset: .22em; }
+  ol li { position: relative; display: flex; gap: .9rem; padding-block: .6rem; scroll-margin-top: 2rem; }
+  ol li > span {
+    flex: none; width: 1.7rem; height: 1.7rem; text-align: center; border-radius: 50%;
+    font-size: .875rem; line-height: 1.7rem; font-weight: 600; color: var(--paper); background: var(--ink);
+  }
+  ol li:not(:last-child)::after {
+    content: ""; position: absolute; left: .85rem; top: 2.3rem; bottom: -.6rem; border-left: 1px solid var(--ink);
+  }
+  ol a { display: inline-block; margin-left: .6rem; font-size: .9rem; }
+  figcaption { margin-top: .8rem; color: var(--text-secondary); }
+  @media (max-width: 32rem) { ol a { display: block; margin-left: 0; width: fit-content; } }
+</style>

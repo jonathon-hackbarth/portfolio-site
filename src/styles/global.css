@@ -141,8 +141,8 @@ html.theme-dark {
   }
 
   /* View Transitions API for smooth theme switching */
-  @view-transition {
-    navigation: auto;
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
   }
 
   ::view-transition-old(root),
@@ -192,8 +192,8 @@ html.theme-dark {
 .theme-toggle svg { width: 21px; height: 21px; }
 .theme-toggle:hover { color: var(--ink); }
 summary { cursor: pointer; }
-#more-work, #history { border-top: 1px solid var(--line); }
-#more-work > summary, #history > summary {
+#history { border-top: 1px solid var(--line); }
+#history > summary {
   padding-block: 1.25rem;
   font-weight: 500;
   color: var(--ink);
