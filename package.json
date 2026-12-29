@@ -16,6 +16,12 @@
     "lint": "biome lint scripts src/utils",
     "verify": "npm run check && npm run lint && npm test && npm run build && tsx scripts/smoke.ts"
   },
+  "overrides": {
+    "svgo@4.1.0": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "^4.3.5",

@@ -3,9 +3,10 @@
 ## Next handoff
 
 PRs #12–15, #17 and #19 merged. Verify and Pages passed on #19.
-The #18 audit still reports two high and three moderate SVG tooling findings.
-At 8eaabdb GitHub reported main unprotected and no scheduled runs.
-Review protection and confirm scheduled execution before relying on them.
+The #18 branch clears five SVG tooling findings with overrides scoped to SVGO 4.1.0.
+Review these overrides when upgrading SVGO. See docs/maintenance.md.
+Scheduled Verify ran on December 28 (run 52294270806) and failed.
+Confirm the next scheduled result and review branch protection.
 The live site check hit a proxy denial and three external fetches failed
 from the review environment. Confirm live links, routing, response headers,
 performance, access controls and recovery from an authorized network.
