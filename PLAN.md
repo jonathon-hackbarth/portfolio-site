@@ -2,6 +2,9 @@
 
 ## Next handoff
 
+Issue #9 now checks built case-study links and destination fragments.
+Confirm external reachability in the scheduled run.
+
 PRs #12–15, #17 and #19 merged. Verify and Pages passed on #19.
 The #18 branch clears five SVG tooling findings with overrides scoped to SVGO 4.1.0.
 Review these overrides when upgrading SVGO. See docs/maintenance.md.

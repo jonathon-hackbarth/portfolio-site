@@ -21,7 +21,7 @@ review install scripts, run `npm ci`, `npm audit` and `npm run verify`, then
 use `npm run preview` to check downloads and missing paths locally.
 
 PR verification resolves homepage fragments and downloads locally. Scheduled
-and manual runs also GET distinct external homepage links with a ten-second
+and manual runs also GET distinct external homepage and case-study links with a ten-second
 timeout each. To reproduce, run `CHECK_EXTERNAL_LINKS=1 npm run verify`.
 Review 403, 429 and 999 warnings in a browser because sites may block bots.
 Retry transient failures before changing approved URLs. Check redirected

@@ -1,7 +1,10 @@
 import { statSync } from "node:fs";
 
-export function checkLinks(hrefs: string[], ids: string[], site: string) {
+export function checkLinks(hrefs: string[], ids: string[], site: string, routes = new Map<string, string[]>()) {
 	const external = new Set<string>();
+	const targets = new Map(routes);
+	targets.set("/", ids);
+	targets.set("/index.html", ids);
 	for (const href of hrefs) {
 		const url = new URL(href, site);
 		if (url.protocol === "mailto:" || url.protocol === "tel:") continue;
@@ -10,8 +13,8 @@ export function checkLinks(hrefs: string[], ids: string[], site: string) {
 		if (url.origin !== new URL(site).origin) {
 			url.hash = "";
 			external.add(url.href);
-		} else if (url.pathname === "/" || url.pathname === "/index.html") {
-			if (url.hash && !ids.includes(decodeURIComponent(url.hash.slice(1))))
+		} else if (targets.has(url.pathname)) {
+			if (url.hash && !targets.get(url.pathname)?.includes(decodeURIComponent(url.hash.slice(1))))
 				throw new Error(`Missing target: ${href}`);
 		} else if (!statSync(`dist${url.pathname}${url.pathname.endsWith("/") ? "index.html" : ""}`, { throwIfNoEntry: false })?.isFile()) {
 			throw new Error(`Missing file: ${href}`);
