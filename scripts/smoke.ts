@@ -2,7 +2,7 @@ import { printWork, formatDateRange } from "./print";
 import { launch } from "./browser";
 import { checkLinks, probeLinks } from "./links";
 import { execFileSync } from "node:child_process";
-import { readFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import axe from "axe-core";
 import data from "../public/resume.json";
@@ -149,7 +149,29 @@ try {
 			hrefs: Array.from(document.links, a => a.getAttribute("href") ?? ""),
 			ids: Array.from(document.querySelectorAll("[id]"), e => e.id),
 		}));
-		const external = checkLinks(hrefs, ids, data.basics.url);
+		const routes = new Map<string, string[]>();
+		if (width === 1440) {
+			for (const file of readdirSync("dist/case-studies", { recursive: true, encoding: "utf8" })) {
+				if (!file.endsWith("/index.html")) continue;
+				const path = "/case-studies/" + file;
+				const route = path.slice(0, -"index.html".length);
+				const study = await page.evaluate((html, address) => {
+					const doc = new DOMParser().parseFromString(html, "text/html");
+					const base = new URL(doc.querySelector("base")?.getAttribute("href") ?? "", address);
+					return {
+						ids: Array.from(doc.querySelectorAll("[id]"), el => el.id),
+						links: Array.from(doc.links, el => {
+							const href = el.getAttribute("href") ?? "";
+							return href.trim() ? new URL(href, base).href : "";
+						}),
+					};
+				}, readFileSync("dist" + path, "utf8"), new URL(route, data.basics.url).href);
+				routes.set(path, study.ids);
+				routes.set(route, study.ids);
+				hrefs.push(...study.links);
+			}
+		}
+		const external = checkLinks(hrefs, ids, data.basics.url, routes);
 		if (width === 1440 && process.env.CHECK_EXTERNAL_LINKS === "1")
 			await probeLinks(external);
 		assert(

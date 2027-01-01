@@ -18,3 +18,9 @@ test("reports broken URLs and network failures together", async () => {
 		throw new Error("timeout");
 	}), /gone.test.*404.*offline.test.*timeout/s);
 });
+test("checks fragments against the destination case study", () => {
+	const routes = new Map([["/case-studies/example/", ["step-2"]]]);
+	const check = (href: string) => checkLinks([href], ["home"], "https://site.test", routes);
+	check("/case-studies/example/#step-2");
+	assert.throws(() => check("/case-studies/example/#home"), /Missing target/);
+});
